@@ -83,6 +83,7 @@ watch(() => route.fullPath, () => {
           <NuxtLink
             :to="link.to"
             class="flex min-h-11 items-center rounded-xl px-3 text-texte no-underline hover:text-titre aria-[current=page]:bg-fond aria-[current=page]:text-titre xl:block xl:min-h-0 xl:rounded-none xl:px-0 xl:aria-[current=page]:border-b-2 xl:aria-[current=page]:border-rose-fonce xl:aria-[current=page]:bg-transparent xl:aria-[current=page]:pb-1"
+            @click="open = false"
           >
             {{ link.label }}
           </NuxtLink>
@@ -91,6 +92,7 @@ watch(() => route.fullPath, () => {
           <NuxtLink
             to="/demande-de-massage/"
             class="mt-2 flex min-h-11 items-center justify-center rounded-full bg-action px-5 font-semibold text-white no-underline hover:bg-action-hover xl:mt-0"
+            @click="open = false"
           >
             Demander un massage
           </NuxtLink>

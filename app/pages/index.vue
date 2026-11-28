@@ -60,7 +60,10 @@ usePageSeo({
       <h2 class="sr-only">
         Deux façons de recevoir un massage
       </h2>
-      <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+      <ul
+        role="list"
+        class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2"
+      >
         <li class="card gap-1.5 p-5 text-left sm:px-6 sm:py-[22px]">
           <span class="eyebrow text-xs">Je me déplace</span>
           <h3 class="font-serif text-[22px] leading-tight font-medium text-titre">

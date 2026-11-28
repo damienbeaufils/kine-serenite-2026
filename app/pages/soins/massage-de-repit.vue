@@ -23,6 +23,22 @@ usePageSeo({
     ]
   }
 })
+
+const NBSP = '\u00A0'
+
+const FAQ: { question: string, answer: string, link?: { text: string, to: string } }[] = [
+  { question: `La personne doit-elle se déshabiller${NBSP}?`, answer: `Pas forcément. Elle reste habillée ou non, selon son confort${NBSP}: nous en décidons ensemble.` },
+  { question: `Un proche peut-il rester pendant le massage${NBSP}?`, answer: 'Oui, si la personne massée le souhaite.' },
+  { question: `La personne ne peut plus s’exprimer. Est-ce possible${NBSP}?`, answer: `Oui. Le consentement est très important pour moi${NBSP}: personne n’est massé sans accord. Chaque fois qu’elle peut s’exprimer, je vérifie avec elle qu’elle souhaite recevoir le massage. Sinon, je m’adresse à son représentant.` },
+  { question: `Peut-on recevoir un massage pendant un traitement contre le cancer${NBSP}?`, answer: 'Oui. J’adapte le massage aux traitements et à l’état du jour. Dans certains cas, je demande aussi l’accord du médecin ou de l’équipe soignante.' },
+  { question: `Combien de temps dure un massage${NBSP}?`, answer: `De 15 à 60${NBSP}minutes à domicile, de 30 à 60${NBSP}minutes sur table. Un premier massage court permet d’apprivoiser le toucher à votre rythme.` },
+  { question: `Est-ce remboursé par les assurances${NBSP}?`, answer: 'Je remets des reçus en massothérapie pour fins d’assurances. Je suis membre du Réseau des massothérapeutes professionnels du Québec (RMPQ).' },
+  {
+    question: `Et s’il faut annuler${NBSP}?`,
+    answer: `Prévenez-moi plus de 24${NBSP}h avant, sans frais. La personne massée, le proche ou le personnel de l’établissement peuvent me prévenir.`,
+    link: { text: 'Voir la politique d’annulation', to: '/politiques-annulation-confidentialite/#annulation' }
+  }
+]
 </script>
 
 <template>
@@ -82,7 +98,10 @@ usePageSeo({
       <p class="mb-5 max-w-[640px] leading-[1.65] text-texte-2">
         Je me déplace sans table de massage, entre Baie-Saint-Paul et Saint-Siméon, du lundi au jeudi, sur demande. Je masse la personne dans son lit, son fauteuil ou sa chaise roulante. Je vous reçois aussi sur table.
       </p>
-      <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
+      <ul
+        role="list"
+        class="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2"
+      >
         <li class="card p-5 sm:p-6">
           <h3 class="font-serif text-xl leading-tight font-medium text-titre">
             À domicile
@@ -137,7 +156,10 @@ usePageSeo({
       >
         Comment se passe un massage
       </h2>
-      <ol class="m-0 mt-4 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
+      <ol
+        role="list"
+        class="m-0 mt-4 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3"
+      >
         <li class="card p-5 sm:p-6">
           <span
             aria-hidden="true"
@@ -210,91 +232,31 @@ usePageSeo({
       >
         Questions fréquentes
       </h2>
-      <ul class="m-0 mt-4 list-none overflow-hidden rounded-[20px] border border-rose bg-white p-0">
-        <li class="not-first:border-t not-first:border-rose">
+      <ul
+        role="list"
+        class="m-0 mt-4 list-none overflow-hidden rounded-[20px] border border-rose bg-white p-0"
+      >
+        <li
+          v-for="item in FAQ"
+          :key="item.question"
+          class="not-first:border-t not-first:border-rose"
+        >
           <details class="group">
-            <summary class="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-2 text-base leading-[1.4] font-medium text-texte hover:text-titre focus-visible:outline-offset-[-3px] sm:px-6 after:flex after:size-7 after:flex-none after:items-center after:justify-center after:rounded-full after:bg-rose-pale after:text-xl after:leading-none after:text-rose-fonce after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
-              La personne doit-elle se déshabiller&nbsp;?
+            <summary class="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-2 text-base leading-[1.4] font-medium text-texte hover:text-titre focus-visible:outline-offset-[-3px] sm:px-6 [&::-webkit-details-marker]:hidden">
+              {{ item.question }}
+              <span
+                aria-hidden="true"
+                class="flex size-7 flex-none items-center justify-center rounded-full bg-rose-pale text-xl leading-none text-rose-fonce after:content-['+'] group-open:after:content-['–']"
+              />
             </summary>
             <div class="max-w-[720px] px-5 pb-4 text-[15px] leading-[1.6] text-texte-2 sm:px-6">
               <p class="mb-0">
-                Pas forcément. Elle reste habillée ou non, selon son confort&nbsp;: nous en décidons ensemble.
-              </p>
-            </div>
-          </details>
-        </li>
-        <li class="not-first:border-t not-first:border-rose">
-          <details class="group">
-            <summary class="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-2 text-base leading-[1.4] font-medium text-texte hover:text-titre focus-visible:outline-offset-[-3px] sm:px-6 after:flex after:size-7 after:flex-none after:items-center after:justify-center after:rounded-full after:bg-rose-pale after:text-xl after:leading-none after:text-rose-fonce after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
-              Un proche peut-il rester pendant le massage&nbsp;?
-            </summary>
-            <div class="max-w-[720px] px-5 pb-4 text-[15px] leading-[1.6] text-texte-2 sm:px-6">
-              <p class="mb-0">
-                Oui, si la personne massée le souhaite.
-              </p>
-            </div>
-          </details>
-        </li>
-        <li class="not-first:border-t not-first:border-rose">
-          <details class="group">
-            <summary class="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-2 text-base leading-[1.4] font-medium text-texte hover:text-titre focus-visible:outline-offset-[-3px] sm:px-6 after:flex after:size-7 after:flex-none after:items-center after:justify-center after:rounded-full after:bg-rose-pale after:text-xl after:leading-none after:text-rose-fonce after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
-              La personne ne peut plus s’exprimer. Est-ce possible&nbsp;?
-            </summary>
-            <div class="max-w-[720px] px-5 pb-4 text-[15px] leading-[1.6] text-texte-2 sm:px-6">
-              <p class="mb-0">
-                Oui. Le consentement est très important pour moi&nbsp;: personne n’est massé sans accord. Chaque fois qu’elle peut s’exprimer, je vérifie avec elle qu’elle souhaite recevoir le massage. Sinon, je m’adresse à son représentant.
-              </p>
-            </div>
-          </details>
-        </li>
-        <li class="not-first:border-t not-first:border-rose">
-          <details class="group">
-            <summary class="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-2 text-base leading-[1.4] font-medium text-texte hover:text-titre focus-visible:outline-offset-[-3px] sm:px-6 after:flex after:size-7 after:flex-none after:items-center after:justify-center after:rounded-full after:bg-rose-pale after:text-xl after:leading-none after:text-rose-fonce after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
-              Peut-on recevoir un massage pendant un traitement contre le cancer&nbsp;?
-            </summary>
-            <div class="max-w-[720px] px-5 pb-4 text-[15px] leading-[1.6] text-texte-2 sm:px-6">
-              <p class="mb-0">
-                Oui. J’adapte le massage aux traitements et à l’état du jour. Dans certains cas, je demande aussi l’accord du médecin ou de l’équipe soignante.
-              </p>
-            </div>
-          </details>
-        </li>
-        <li class="not-first:border-t not-first:border-rose">
-          <details class="group">
-            <summary class="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-2 text-base leading-[1.4] font-medium text-texte hover:text-titre focus-visible:outline-offset-[-3px] sm:px-6 after:flex after:size-7 after:flex-none after:items-center after:justify-center after:rounded-full after:bg-rose-pale after:text-xl after:leading-none after:text-rose-fonce after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
-              Combien de temps dure un massage&nbsp;?
-            </summary>
-            <div class="max-w-[720px] px-5 pb-4 text-[15px] leading-[1.6] text-texte-2 sm:px-6">
-              <p class="mb-0">
-                De 15 à 60&nbsp;minutes à domicile, de 30 à 60&nbsp;minutes sur table. Un premier massage court permet d’apprivoiser le toucher à votre rythme.
-              </p>
-            </div>
-          </details>
-        </li>
-        <li class="not-first:border-t not-first:border-rose">
-          <details class="group">
-            <summary class="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-2 text-base leading-[1.4] font-medium text-texte hover:text-titre focus-visible:outline-offset-[-3px] sm:px-6 after:flex after:size-7 after:flex-none after:items-center after:justify-center after:rounded-full after:bg-rose-pale after:text-xl after:leading-none after:text-rose-fonce after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
-              Est-ce remboursé par les assurances&nbsp;?
-            </summary>
-            <div class="max-w-[720px] px-5 pb-4 text-[15px] leading-[1.6] text-texte-2 sm:px-6">
-              <p class="mb-0">
-                Je remets des reçus en massothérapie pour fins d’assurances. Je suis membre du Réseau des massothérapeutes professionnels du Québec (RMPQ).
-              </p>
-            </div>
-          </details>
-        </li>
-        <li class="not-first:border-t not-first:border-rose">
-          <details class="group">
-            <summary class="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-2 text-base leading-[1.4] font-medium text-texte hover:text-titre focus-visible:outline-offset-[-3px] sm:px-6 after:flex after:size-7 after:flex-none after:items-center after:justify-center after:rounded-full after:bg-rose-pale after:text-xl after:leading-none after:text-rose-fonce after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
-              Et s’il faut annuler&nbsp;?
-            </summary>
-            <div class="max-w-[720px] px-5 pb-4 text-[15px] leading-[1.6] text-texte-2 sm:px-6">
-              <p class="mb-0">
-                Prévenez-moi plus de 24&nbsp;h avant, sans frais. La personne massée, le proche ou le personnel de l’établissement peuvent me prévenir.
+                {{ item.answer }}
                 <NuxtLink
-                  to="/politiques-annulation-confidentialite/#annulation"
+                  v-if="item.link"
+                  :to="item.link.to"
                   class="text-action-hover underline"
-                >Voir la politique d’annulation</NuxtLink>
+                >{{ item.link.text }}</NuxtLink>
               </p>
             </div>
           </details>

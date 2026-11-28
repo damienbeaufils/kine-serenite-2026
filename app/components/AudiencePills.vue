@@ -16,6 +16,7 @@ const AUDIENCES = [
 
 <template>
   <ul
+    role="list"
     class="m-0 flex list-none flex-wrap gap-2.5 p-0 text-[15px] leading-[1.4] text-texte"
     :class="align === 'center' ? 'justify-center' : 'justify-start'"
   >

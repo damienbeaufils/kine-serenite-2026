@@ -21,6 +21,7 @@ const pages = [
   <footer class="border-t border-rose bg-rose-pale">
     <div class="mx-auto flex max-w-[1000px] flex-col items-center px-5 pt-3 pb-3.5 text-center sm:px-8 sm:pt-3.5 sm:pb-4">
       <ul
+        role="list"
         aria-label="Coordonnées"
         class="flex list-none flex-wrap justify-center gap-x-5 p-0 text-sm leading-[1.4] md:gap-x-0"
       >
