@@ -37,20 +37,3 @@ describe.each(PRERENDER_ROUTES)('%s links and images', (route) => {
     }
   })
 })
-
-describe('home service tiles', () => {
-  const $ = loadRoute('/')
-
-  it('links five tiles and leaves the Thai massage tile unlinked', () => {
-    const linked = $('#techniques a').map((_, el) => $(el).attr('href')).get()
-    expect(linked).toEqual([
-      '/soins/massage-de-repit/',
-      '/soins/orthotherapie-kinesitherapie-soin-therapeutique/',
-      '/soins/drainage-lymphatique/',
-      '/soins/massage-femme-enceinte/',
-      '/soins/massage-deep-tissue/'
-    ])
-    expect($('#techniques h3').last().text().trim()).toBe('Massage thaïlandais sur table')
-    expect($('#techniques h3').last().closest('a')).toHaveLength(0)
-  })
-})

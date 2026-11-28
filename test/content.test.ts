@@ -16,35 +16,27 @@ describe.each(PRERENDER_ROUTES)('%s content', (route) => {
   })
 })
 
-describe('home page sections', () => {
+describe('home page', () => {
   const $ = loadRoute('/')
+  const hrefs = $('main a').map((_, el) => $(el).attr('href')).get()
 
-  it('shows the hero banner, with a narrow image below 600px', () => {
-    const picture = $('main picture')
-    expect(picture.find('source[media="(min-width: 600px)"]').attr('srcset')).toBe('/img/virginie_dang_massage_2026.png')
-    expect(picture.find('img').attr('src')).toBe('/img/virginie_dang_massage_2026_mobile.png')
-    expect(picture.find('img').attr('alt')).toMatch(/^Vous offrir un moment de répit/)
+  it('links the request CTA, the phone number and both cards', () => {
+    expect($('main a[href="/demande-de-massage/"]').first().text().trim()).toBe('Demander un massage pour moi ou pour un proche')
+    expect(hrefs).toContain('tel:4187901294')
+    expect(hrefs).toContain('/soins/massage-de-repit/')
+    expect(hrefs).toContain('/tarifs-et-lieux/#massage-sur-table')
   })
 
-  it('lists the care types, both rate tables and the three schedules', () => {
-    const text = normalize($('main').text())
-    for (const expected of [
-      'Les types de soin offerts',
-      'Tarifs',
-      '60 min', '90 $', '15-20 min', '40 $', '110 $',
-      'Frais de déplacement en sus',
-      'Lundi, mercredi, jeudi', 'Mardi', 'À domicile / en CHSLD / à l’hôpital -'
-    ]) {
-      expect(text).toContain(expected)
-    }
-    expect(text).toContain('40 $ 30 min')
-    expect($('main table')).toHaveLength(2)
-    expect($('main a[href="/soins/massage-de-repit/"]').first().text().trim()).toBe('Massage de répit')
+  it('has the hidden heading over the two cards', () => {
+    expect($('main h2.sr-only').text().trim()).toBe('Deux façons de recevoir un massage')
+    expect($('main h2.sr-only + ul > li')).toHaveLength(2)
   })
 
-  it('introduces Virginie with her training list', () => {
-    expect($('#a-propos h2').text().trim()).toBe('À propos')
-    expect($('#a-propos img').attr('src')).toBe('/img/virginie_dang_photo_profil.jpg')
-    expect($('#a-propos ul li')).toHaveLength(12)
+  it('lists the seven audiences', () => {
+    expect($('main h2:contains("Ce soin s’adresse à")').nextAll('ul').find('li')).toHaveLength(7)
+  })
+
+  it('links the Gorendezvous reviews', () => {
+    expect($('main a[href="https://www.gorendezvous.com/virginiedang"]').text()).toContain('Lire les avis de mes clients sur Gorendezvous')
   })
 })
