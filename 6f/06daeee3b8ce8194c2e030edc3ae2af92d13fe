@@ -1,0 +1,22 @@
+README.md
+  s_13476aa52c9aa6::t_3a57bb2f0c7c0a 37
+shared/utils/site.ts
+  s_13476aa52c9aa6::t_92ac9169efee15 11
+  s_13476aa52c9aa6::t_d6e337051b1bda 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6f06daeee3b8ce8194c2e030edc3ae2af92d13fe",
+  "prompts": {},
+  "sessions": {
+    "s_13476aa52c9aa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa00a4ce-4e06-4117-96f6-1995b16d630c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
