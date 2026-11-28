@@ -187,7 +187,7 @@ const TRAININGS: { year: string, title: string, school: string, hours: number, d
         <li
           v-for="training in TRAININGS"
           :key="training.title"
-          class="grid grid-cols-[44px_1fr_auto] items-baseline gap-3 border-b border-rose-pale py-2.5 break-inside-avoid"
+          class="grid grid-cols-[44px_1fr_auto] items-baseline gap-3 border-b border-rose-pale py-2.5 break-inside-avoid last:border-b-0 md:nth-6:border-b-0 md:nth-7:break-before-column"
         >
           <span class="text-[13px] font-semibold text-rose-fonce">{{ training.year }}</span>
           {{ ' ' }}
