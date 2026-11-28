@@ -1,0 +1,31 @@
+app/pages/demande-de-massage.vue
+  s_9ecacc25765db9::t_58111bba5f5801 351,380,551
+app/pages/a-propos.vue
+  s_9ecacc25765db9::t_58111bba5f5801 86
+app/pages/index.vue
+  s_9ecacc25765db9::t_58111bba5f5801 24,73,88
+app/pages/soins/massage-de-repit.vue
+  s_9ecacc25765db9::t_58111bba5f5801 99,134
+app/pages/tarifs-et-lieux.vue
+  s_9ecacc25765db9::t_aeeaa881db1444 236,239-242
+  s_9ecacc25765db9::t_cad3154dfa6ea9 149-152
+  s_9ecacc25765db9::t_6caf58f04b0555 61
+  s_9ecacc25765db9::t_1acee52ee6dc22 24-26,29-31
+  s_9ecacc25765db9::t_58111bba5f5801 137,168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b74672324251499d4b2cbcf8f760a6ecc30454e9",
+  "prompts": {},
+  "sessions": {
+    "s_9ecacc25765db9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ff2644e-854b-4c81-9541-651cdca3e450",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
