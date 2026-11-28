@@ -1,5 +1,6 @@
+import * as cheerio from 'cheerio'
 import { readFileSync } from 'node:fs'
-import { relative } from 'node:path'
+import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { allOutputFiles, OUTPUT_DIR } from './helpers/output'
 
@@ -46,5 +47,21 @@ describe('fonts', () => {
 describe('third-party assets', () => {
   it('loads nothing from Google Fonts or jsDelivr', () => {
     expect(textOf(['.html', '.css', '.js'])).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/)
+  })
+
+  it('loads Cloudflare Turnstile on the request page only', () => {
+    // A page reaches a script through its HTML or the chunks it loads up front; dynamically imported page chunks only run on their own route.
+    const loadedText = (page: string) => {
+      const $ = cheerio.load(readFileSync(page, 'utf8'))
+      const scripts = [
+        ...$('script[src^="/"]').map((_, el) => $(el).attr('src')).get(),
+        ...$('link[rel="modulepreload"][href^="/"]').map((_, el) => $(el).attr('href')).get()
+      ]
+      return [$.html(), ...scripts.map(src => readFileSync(join(OUTPUT_DIR, src), 'utf8'))]
+    }
+    const pages = files.filter(file => file.endsWith('.html'))
+    expect(loadedText(join(OUTPUT_DIR, 'index.html')).length).toBeGreaterThan(1)
+    const loading = pages.filter(page => loadedText(page).some(text => text.includes('challenges.cloudflare.com')))
+    expect(loading.map(page => relative(OUTPUT_DIR, page))).toEqual(['demande-de-massage/index.html'])
   })
 })

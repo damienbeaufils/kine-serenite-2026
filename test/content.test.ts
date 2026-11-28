@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PRERENDER_ROUTES } from '../shared/utils/routes'
+import { APPS_SCRIPT_URL } from '../shared/utils/site'
 import { baseline } from './helpers/baseline'
-import { loadRoute, normalize } from './helpers/output'
+import { allOutputFiles, loadRoute, normalize } from './helpers/output'
 
 describe.each(PRERENDER_ROUTES)('%s content', (route) => {
   const $ = loadRoute(route)
@@ -88,5 +90,54 @@ describe('rates and places page', () => {
 
   it('links the RMPQ logo to the member directory', () => {
     expect($('main a:has(img)').attr('href')).toBe('https://rmpq.ca/repertoire-des-membres/clermont/virginie-dang-778809/')
+  })
+})
+
+describe('request page form', () => {
+  const $ = loadRoute('/demande-de-massage/')
+  const form = $('main form')
+
+  it('ties every control to its label by for and id', () => {
+    const ids = form.find('input, select, textarea').map((_, el) => $(el).attr('id')).get()
+    expect(ids).toEqual(['pour-moi', 'pour-proche', 'nom', 'courriel', 'telephone', 'lieu', 'municipalite', 'message', 'site-web', 'consentement'])
+    for (const id of ids) expect($(`label[for="${id}"]`), id).toHaveLength(1)
+  })
+
+  it('points every aria-describedby at an element of the page', () => {
+    const refs = form.find('[aria-describedby]').map((_, el) => $(el).attr('aria-describedby')!.split(' ')).get()
+    expect(refs.length).toBeGreaterThan(0)
+    for (const id of refs) expect($(`#${id}`), id).toHaveLength(1)
+  })
+
+  it('groups the radio buttons and the contact fields in fieldsets with legends', () => {
+    const fieldsets = form.find('fieldset')
+    expect(fieldsets.map((_, el) => normalize($(el).children('legend').text())).get()).toEqual(['Ce massage est pour', 'Comment vous joindre'])
+    expect(fieldsets.eq(0).find('input[type="radio"][name="pour"]').map((_, el) => $(el).attr('value')).get()).toEqual(['moi', 'proche'])
+    expect(fieldsets.eq(1).find('#courriel, #telephone')).toHaveLength(2)
+  })
+
+  it('offers the five places after an empty first choice', () => {
+    expect(form.find('#lieu option').map((_, el) => [[$(el).attr('value'), normalize($(el).text())]]).get()).toEqual([
+      ['', 'Choisir'],
+      ...['À domicile', 'En CHSLD', 'À l’hôpital', 'Sur table, à Clermont', 'Autre'].map(lieu => [lieu, lieu])
+    ])
+  })
+
+  it('hides the honeypot from people and screen readers', () => {
+    const honeypot = form.find('input[name="site_web"]')
+    expect(honeypot.attr('tabindex')).toBe('-1')
+    expect(honeypot.attr('autocomplete')).toBe('off')
+    expect(honeypot.closest('[aria-hidden="true"]')).toHaveLength(1)
+  })
+
+  it('validates in script and caps the message at 1000 characters', () => {
+    expect(form.attr('novalidate')).toBeDefined()
+    expect(form.find('textarea#message').attr('maxlength')).toBe('1000')
+  })
+
+  it('has the Turnstile container and ships the Apps Script endpoint', () => {
+    expect(form.find('#turnstile-widget')).toHaveLength(1)
+    expect(APPS_SCRIPT_URL).toMatch(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/)
+    expect(allOutputFiles().filter(file => file.endsWith('.js')).some(file => readFileSync(file, 'utf8').includes(APPS_SCRIPT_URL))).toBe(true)
   })
 })

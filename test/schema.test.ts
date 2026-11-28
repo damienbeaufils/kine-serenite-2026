@@ -52,6 +52,14 @@ const expected: Record<string, object> = {
       'areaServed': 'Charlevoix, Québec'
     }
   },
+  '/demande-de-massage/': {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    'name': 'Demander un massage de répit',
+    'url': 'https://kine-serenite.ca/demande-de-massage/',
+    'inLanguage': 'fr-CA',
+    'about': { '@type': 'HealthAndBeautyBusiness', 'name': 'Kiné-Sérénité', 'url': 'https://kine-serenite.ca/', 'telephone': BUSINESS }
+  },
   '/politiques-annulation-confidentialite/': {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
