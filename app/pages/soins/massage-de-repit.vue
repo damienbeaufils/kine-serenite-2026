@@ -193,7 +193,7 @@ usePageSeo({
         </p>
         <NuxtLink
           to="/a-propos/#formations"
-          class="mt-0.5 self-start pt-2.5 pb-1 text-[15px] font-semibold text-texte-peche underline"
+          class="mt-0.5 inline-flex min-h-11 items-center self-start pt-2.5 pb-1 text-[15px] font-semibold text-texte-peche underline"
         >
           Voir mes formations
         </NuxtLink>

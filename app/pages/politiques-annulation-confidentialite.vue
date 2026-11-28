@@ -16,6 +16,11 @@ usePageSeo({
 
 const NBSP = '\u00A0'
 
+// Set on the first table-of-contents click, not on load: smooth scrolling for the whole visit would also animate the router's scroll into and out of this page.
+const SMOOTH_SCROLL = 'motion-safe:scroll-smooth'
+const smoothScroll = () => document.documentElement.classList.add(SMOOTH_SCROLL)
+onBeforeUnmount(() => document.documentElement.classList.remove(SMOOTH_SCROLL))
+
 const RULES = [
   { delay: `Plus de 24${NBSP}h avant`, amount: 'Sans frais', text: `Appelez-moi ou textez-moi${NBSP}: je vous propose une autre date.` },
   { delay: `Moins de 24${NBSP}h avant`, amount: `50${NBSP}%`, text: 'La moitié du prix du massage est demandée avant de reprendre un rendez-vous.' },
@@ -68,6 +73,7 @@ const RETENTION = [
       <nav
         aria-label="Sur cette page"
         class="print:hidden"
+        @click="smoothScroll"
       >
         <ul
           role="list"
@@ -169,7 +175,7 @@ const RETENTION = [
         <p class="m-0 max-w-[720px] text-[15px] leading-[1.6] text-texte-peche">
           Courriel&nbsp;: <a
             href="mailto:virginiedang.massotherapeute@gmail.com"
-            class="text-texte-peche underline"
+            class="text-texte-peche underline wrap-anywhere"
           >virginiedang.massotherapeute@gmail.com</a> · Téléphone&nbsp;: <a
             href="tel:4187901294"
             class="whitespace-nowrap text-texte-peche underline"
@@ -307,7 +313,7 @@ const RETENTION = [
         <p class="m-0 max-w-[720px] text-[15px] leading-[1.6] text-texte-2">
           Pour exercer vos droits, écrivez-moi à <a
             href="mailto:virginiedang.massotherapeute@gmail.com"
-            class="text-action-hover underline"
+            class="text-action-hover underline wrap-anywhere"
           >virginiedang.massotherapeute@gmail.com</a>. Je vérifie votre identité, puis je vous réponds dans un délai de 30&nbsp;jours.
         </p>
       </div>

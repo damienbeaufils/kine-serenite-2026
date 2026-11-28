@@ -27,11 +27,11 @@ const pages = [
         <li
           v-for="contact in contacts"
           :key="contact.href"
-          class="flex min-h-11 items-center sm:min-h-8 md:not-first:before:px-2.5 md:not-first:before:text-rose-fonce md:not-first:before:content-['·']"
+          class="flex items-center md:not-first:before:px-2.5 md:not-first:before:text-rose-fonce md:not-first:before:content-['·']"
         >
           <a
             :href="contact.href"
-            class="text-texte underline underline-offset-3 wrap-anywhere hover:text-titre"
+            class="inline-flex min-h-11 items-center text-texte underline underline-offset-3 wrap-anywhere hover:text-titre sm:min-h-8"
           >{{ contact.label }}</a>
         </li>
       </ul>
@@ -43,11 +43,11 @@ const pages = [
           <li
             v-for="page in pages"
             :key="page.to"
-            class="flex min-h-11 items-center sm:min-h-8 md:not-first:before:px-2.5 md:not-first:before:text-rose-fonce md:not-first:before:content-['·']"
+            class="flex items-center md:not-first:before:px-2.5 md:not-first:before:text-rose-fonce md:not-first:before:content-['·']"
           >
             <NuxtLink
               :to="page.to"
-              class="text-texte underline underline-offset-3 wrap-anywhere hover:text-titre"
+              class="inline-flex min-h-11 items-center text-texte underline underline-offset-3 wrap-anywhere hover:text-titre sm:min-h-8"
             >
               {{ page.label }}
             </NuxtLink>
