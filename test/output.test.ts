@@ -22,7 +22,7 @@ describe('404.html', () => {
   const $ = () => cheerio.load(readFileSync(outputPath('404.html'), 'utf8'))
 
   it('is a prerendered French page that search engines skip', () => {
-    expect($()('html').attr('lang')).toBe('fr')
+    expect($()('html').attr('lang')).toBe('fr-CA')
     expect($()('h1').text().trim()).toBe('Page introuvable')
     expect($()('meta[name="robots"]').attr('content')).toMatch(/noindex/)
     expect($()('link[rel="canonical"]')).toHaveLength(0)

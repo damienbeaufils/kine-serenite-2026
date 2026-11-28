@@ -23,7 +23,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'fr' },
+      htmlAttrs: { lang: 'fr-CA' },
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
       meta: [
@@ -52,7 +52,7 @@ export default defineNuxtConfig({
   site: {
     url: SITE_URL,
     name: SITE_TITLE,
-    defaultLocale: 'fr',
+    defaultLocale: 'fr-CA',
     trailingSlash: true
   },
 
@@ -131,6 +131,8 @@ export default defineNuxtConfig({
       subsets: ['latin', 'latin-ext']
     },
     families: [
+      { name: 'Literata', provider: 'google', weights: ['500'], styles: ['normal'], subsets: ['latin'], providerOptions: { google: { experimental: { variableAxis: { opsz: [['7', '72']] } } } } },
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600], styles: ['normal'], subsets: ['latin'] },
       { name: 'Lora', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal', 'italic'] },
       { name: 'Sofia', provider: 'google', weights: [400], styles: ['normal'] }
     ]

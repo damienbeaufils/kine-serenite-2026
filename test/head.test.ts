@@ -52,7 +52,7 @@ describe.each(PRERENDER_ROUTES)('%s head', (route) => {
   const expected = baseline.pages[route]!
 
   it('declares French', () => {
-    expect($('html').attr('lang')).toBe('fr')
+    expect($('html').attr('lang')).toBe('fr-CA')
   })
 
   it('keeps the title, with the double space collapsed', () => {

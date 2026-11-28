@@ -2,14 +2,29 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --breakpoint-sm: 600px;
-  --breakpoint-md: 960px;
-  --breakpoint-lg: 1264px;
-  --breakpoint-xl: 1904px;
-  --breakpoint-2xl: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1100px;
+  --breakpoint-2xl: 1200px;
 
-  --font-sans: "Lora", serif;
+  --font-serif: "Literata", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-lora: "Lora", serif;
   --font-cursive: "Sofia", cursive;
+
+  --color-fond: #fbf3ec;
+  --color-action: #a8553b;
+  --color-action-hover: #8f4630;
+  --color-rose-fonce: #8e4f5e;
+  --color-rose: #ebcdd0;
+  --color-rose-pale: #faf1f0;
+  --color-peche: #f3d5c3;
+  --color-titre: #004858;
+  --color-texte: #20393f;
+  --color-texte-2: #4f4540;
+  --color-texte-peche: #4f3a30;
+  --color-bordure-champ: #8a7670;
 
   --color-kine-green: #45818e;
   --color-kine-yellow: #fada93;
@@ -40,8 +55,8 @@
 
 @layer base {
   :root {
-    --ui-bg: #ffffff;
-    --ui-text: rgba(0, 0, 0, 0.87);
+    --ui-bg: var(--color-fond);
+    --ui-text: var(--color-texte);
   }
 
   html {
@@ -51,9 +66,9 @@
 
   body {
     font-family: var(--font-sans);
-    line-height: 1.5;
-    color: rgba(0, 0, 0, 0.87);
-    background: #ffffff;
+    line-height: 1.65;
+    color: var(--color-texte);
+    background: var(--color-fond);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -68,10 +83,113 @@
   ol { list-style: decimal; }
   ul ul { list-style: circle; }
   a { color: var(--color-vuetify-link); text-decoration: underline; }
+
+  :focus-visible {
+    outline: 3px solid var(--color-titre);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *, ::before, ::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
 }
 
 /* In the components layer so spacing utilities such as `mt-1`, `py-2` and `p-5` override these classes, as Vuetify's !important spacing helpers did. */
 @layer components {
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 28px;
+    border-radius: 999px;
+    background: var(--color-action);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:active { background: var(--color-action-hover); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 2px solid var(--color-action);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--color-action-hover);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .btn-secondary:hover { background: var(--color-rose-pale); }
+
+  .btn-arrow {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  @media (width < 40rem) {
+    .btn-primary { display: block; width: 100%; }
+
+    .btn-secondary {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 20px;
+      text-align: center;
+    }
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border: 1px solid var(--color-rose);
+    border-radius: 20px;
+    background: #ffffff;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-rose-fonce);
+  }
+
+  @media (width < 40rem) {
+    .eyebrow { font-size: 12px; }
+  }
+
+  .pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--color-peche);
+    color: var(--color-texte-peche);
+    font-size: 14px;
+  }
+
+  .action-link {
+    display: inline-block;
+    padding: 10px 0;
+    color: var(--color-action-hover);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
   .v-container {
     width: 100%;
     padding: 12px;
