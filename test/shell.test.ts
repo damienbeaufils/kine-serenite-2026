@@ -84,6 +84,13 @@ describe('site shell', () => {
   })
 })
 
+describe('focus ring', () => {
+  it('offsets the outline on links by 2px', () => {
+    const css = allOutputFiles().filter(file => file.endsWith('.css')).map(file => readFileSync(file, 'utf8')).join('\n')
+    expect(css).toMatch(/:focus-visible,a:focus-visible\{[^}]*outline-offset:2px/)
+  })
+})
+
 describe.each(PRERENDER_ROUTES)('%s header', (route) => {
   it('marks only the menu link to this page as current', () => {
     const $ = loadRoute(route)
