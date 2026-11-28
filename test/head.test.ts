@@ -55,7 +55,7 @@ describe.each(PRERENDER_ROUTES)('%s head', (route) => {
     expect($('html').attr('lang')).toBe('fr-CA')
   })
 
-  it('keeps the title, with the double space collapsed', () => {
+  it('keeps the title', () => {
     expect($('title')).toHaveLength(1)
     expect($('title').text()).toBe(normalize(expected.title))
   })

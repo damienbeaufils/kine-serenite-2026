@@ -1,11 +1,12 @@
+import * as cheerio from 'cheerio'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PRERENDER_ROUTES } from '../shared/utils/routes'
 import { AREA_SERVED } from '../shared/utils/site'
-import { allOutputFiles, loadRoute } from './helpers/output'
-import { readFileSync } from 'node:fs'
+import { allOutputFiles, loadRoute, outputPath, routeFile } from './helpers/output'
 
 const BUSINESS = '+1-418-790-1294'
-const NBSP = ' '
+const NBSP = '\u00A0'
 
 const expected: Record<string, object> = {
   '/': {
@@ -80,10 +81,11 @@ describe.each(PRERENDER_ROUTES)('%s structured data', (route) => {
 })
 
 it('publishes no street address, postal code or opening hours', () => {
-  const htmlFiles = allOutputFiles().filter(file => file.endsWith('.html'))
-  for (const file of htmlFiles) {
-    const html = readFileSync(file, 'utf8')
-    const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map(match => match[1]!)
-    for (const block of blocks) expect(block).not.toMatch(/streetAddress|postalCode|openingHours/)
+  const withSchema = new Set(Object.keys(expected).map(route => outputPath(routeFile(route))))
+  for (const file of allOutputFiles().filter(file => file.endsWith('.html'))) {
+    const $ = cheerio.load(readFileSync(file, 'utf8'))
+    const blocks = $('script[type="application/ld+json"]').map((_, el) => $(el).text()).get()
+    if (withSchema.has(file)) expect(blocks.length, file).toBeGreaterThan(0)
+    for (const block of blocks) expect(block, file).not.toMatch(/streetAddress|postalCode|openingHours/)
   }
 })

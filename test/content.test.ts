@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PRERENDER_ROUTES } from '../shared/utils/routes'
-import { APPS_SCRIPT_URL } from '../shared/utils/site'
+import { APPS_SCRIPT_URL, TURNSTILE_SITE_KEY } from '../shared/utils/site'
 import { baseline } from './helpers/baseline'
 import { allOutputFiles, loadRoute, normalize } from './helpers/output'
 
@@ -148,5 +148,11 @@ describe('request page form', () => {
     expect(form.find('#turnstile-widget')).toHaveLength(1)
     expect(APPS_SCRIPT_URL).toMatch(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/)
     expect(allOutputFiles().filter(file => file.endsWith('.js')).some(file => readFileSync(file, 'utf8').includes(APPS_SCRIPT_URL))).toBe(true)
+  })
+
+  // CI deploys a push to main only when the tests pass.
+  it.runIf(process.env.GITHUB_REF === 'refs/heads/main')('replaces the placeholder endpoint and site key before deploying', () => {
+    expect(APPS_SCRIPT_URL, 'the CORS-spike echo script').not.toContain('AKfycbz8uosD-VTkUKhE5G14vsrixnbEjG6YHOekrLxGI_KlS5FnSTd6quhAp7bZXy9hMsbthQ')
+    expect(TURNSTILE_SITE_KEY, 'a Cloudflare test key').not.toMatch(/^\dx0000/)
   })
 })

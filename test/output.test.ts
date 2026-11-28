@@ -12,7 +12,7 @@ describe('generated site', () => {
 
 const staticFiles: Record<string, string> = JSON.parse(readFileSync(new URL('./fixtures/static-files.json', import.meta.url), 'utf8'))
 
-describe('static files from the old site', () => {
+describe('pinned static files', () => {
   it.each(Object.entries(staticFiles))('%s is deployed byte for byte', (file, sha256) => {
     expect(createHash('sha256').update(readFileSync(outputPath(file))).digest('hex')).toBe(sha256)
   })

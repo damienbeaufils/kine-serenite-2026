@@ -30,7 +30,7 @@ describe('validateDemande', () => {
       municipalite: 'Indiquez la municipalité.',
       consentement: 'Cochez cette case pour que je puisse répondre à votre demande.'
     })
-    expect(Object.keys(errors)[0]).toBe('pour')
+    expect(Object.keys(errors)).toEqual(['pour', 'nom', 'joindre', 'lieu', 'municipalite', 'consentement'])
   })
 
   it('requires who the massage is for', () => {

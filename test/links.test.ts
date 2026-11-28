@@ -5,7 +5,7 @@ import { baseline } from './helpers/baseline'
 import { loadRoute, outputPath, routeFile } from './helpers/output'
 
 describe('route list', () => {
-  it('prerenders exactly the pages of the live site', () => {
+  it('prerenders exactly the pages of the SEO baseline', () => {
     expect([...PRERENDER_ROUTES].sort()).toEqual(Object.keys(baseline.pages).sort())
   })
 })
@@ -24,6 +24,15 @@ describe.each(PRERENDER_ROUTES)('%s links and images', (route) => {
       } else {
         expect(existsSync(outputPath(path.slice(1))), href).toBe(true)
       }
+    }
+  })
+
+  it('points every fragment at an id of its target page', () => {
+    const hrefs = $('a[href*="#"]').map((_, el) => $(el).attr('href')!).get().filter(href => href.startsWith('/') || href.startsWith('#'))
+    for (const href of hrefs) {
+      const [path, fragment] = href.split('#') as [string, string]
+      const target = path ? loadRoute(path) : $
+      expect(target(`[id="${fragment}"]`), href).toHaveLength(1)
     }
   })
 
