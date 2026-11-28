@@ -24,7 +24,7 @@ const AUDIENCES = [
       :key="audience"
       class="w-full rounded-full border border-rose bg-white px-[18px] py-2.5 sm:w-auto"
     >
-      {{ audience }}
+      {{ audience }}{{ ' ' }}
     </li>
   </ul>
 </template>
