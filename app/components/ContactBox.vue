@@ -6,7 +6,7 @@ defineProps<{
 
 <template>
   <!-- 1064px: the spec's 1000px section width plus the 32px side padding. -->
-  <section class="relative mx-auto max-w-[1064px] px-5 pt-10 pb-12 sm:px-8">
+  <section class="relative mx-auto print:hidden max-w-[1064px] px-5 pt-10 pb-12 sm:px-8">
     <div class="flex flex-col items-center gap-2.5 rounded-[20px] bg-rose p-5 text-center sm:px-7 sm:py-6">
       <h2 class="font-serif text-2xl leading-[1.2] font-medium text-titre sm:text-[22px]">
         Me joindre

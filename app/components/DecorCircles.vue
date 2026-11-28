@@ -14,7 +14,7 @@ const rightTop = props.raisedRight
   <!-- Covers the nearest positioned ancestor; the content after it needs `relative` to paint on top. -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 overflow-hidden"
+    class="pointer-events-none absolute inset-0 overflow-hidden print:hidden"
   >
     <div
       class="absolute rounded-full bg-peche opacity-45"

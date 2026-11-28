@@ -39,7 +39,7 @@ watch(() => route.fullPath, () => {
 
 <template>
   <!-- 1280px: the spec's 1200px content width plus the 40px side padding. -->
-  <header class="relative mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 py-3 sm:px-10 sm:py-5 xl:px-6 2xl:px-10">
+  <header class="relative mx-auto print:hidden flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 py-3 sm:px-10 sm:py-5 xl:px-6 2xl:px-10">
     <NuxtLink to="/">
       <img
         src="/img/logo-kine-serenite.svg"
