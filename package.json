@@ -14,8 +14,8 @@
   "dependencies": {
     "@iconify-json/mdi": "^1.2.3",
     "@nuxt/ui": "^4.13.1",
-    "@nuxtjs/robots": "^6.2.4",
-    "@nuxtjs/sitemap": "^8.6.2",
+    "@nuxtjs/robots": "^7.1.0",
+    "@nuxtjs/sitemap": "^9.2.0",
     "nuxt": "^4.7.0",
     "tailwindcss": "^4.3.5"
   },
