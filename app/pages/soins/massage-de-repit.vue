@@ -54,7 +54,7 @@ usePageSeo({
     </section>
 
     <section
-      class="relative mx-auto max-w-[1000px] px-5 pt-12 pb-2 sm:px-8"
+      class="relative mx-auto max-w-[1064px] px-5 pt-12 pb-2 sm:px-8"
       aria-labelledby="pour-qui"
     >
       <h2
@@ -70,7 +70,7 @@ usePageSeo({
     </section>
 
     <section
-      class="relative mx-auto max-w-[1000px] px-5 pt-12 pb-2 sm:px-8"
+      class="relative mx-auto max-w-[1064px] px-5 pt-12 pb-2 sm:px-8"
       aria-labelledby="ou"
     >
       <h2
@@ -128,7 +128,7 @@ usePageSeo({
     </section>
 
     <section
-      class="relative mx-auto max-w-[1000px] px-5 pt-12 pb-2 sm:px-8"
+      class="relative mx-auto max-w-[1064px] px-5 pt-12 pb-2 sm:px-8"
       aria-labelledby="deroulement"
     >
       <h2
@@ -178,7 +178,7 @@ usePageSeo({
     </section>
 
     <section
-      class="relative mx-auto max-w-[1000px] px-5 pt-12 pb-2 sm:px-8"
+      class="relative mx-auto max-w-[1064px] px-5 pt-12 pb-2 sm:px-8"
       aria-labelledby="formation"
     >
       <div class="card gap-1.5 border-peche bg-peche px-5 py-5 sm:px-6">
@@ -201,7 +201,7 @@ usePageSeo({
     </section>
 
     <section
-      class="relative mx-auto max-w-[1000px] px-5 pt-12 pb-2 sm:px-8"
+      class="relative mx-auto max-w-[1064px] px-5 pt-12 pb-2 sm:px-8"
       aria-labelledby="questions"
     >
       <h2
