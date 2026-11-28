@@ -1,0 +1,22 @@
+shared/utils/demande.ts
+  s_bf3dfc52f8f582::t_96dfaf79e424a0 1-16,18-30,32-40
+  s_bf3dfc52f8f582::t_430d7f5f8be6e7 17,31
+test/demande.test.ts
+  s_bf3dfc52f8f582::t_678d950a5b2eca 1-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "972efd5522560c742cb8f4eb4679efa6ba5cc1a0",
+  "prompts": {},
+  "sessions": {
+    "s_bf3dfc52f8f582": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b34c7d64-931d-423b-a9be-07375d42341b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
