@@ -1,0 +1,19 @@
+.gitignore
+  s_f24896e58c49d3::t_716734d847381e 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7e27f7eb8c3b04b758a59724843185d824d886f3",
+  "prompts": {},
+  "sessions": {
+    "s_f24896e58c49d3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6e8dc96-b4c9-4013-85b1-1559be8883b0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
