@@ -131,9 +131,7 @@ export default defineNuxtConfig({
     },
     families: [
       { name: 'Literata', provider: 'google', weights: ['500'], styles: ['normal'], subsets: ['latin'], providerOptions: { google: { experimental: { variableAxis: { opsz: [['7', '72']] } } } } },
-      { name: 'Inter', provider: 'google', weights: [400, 500, 600], styles: ['normal'], subsets: ['latin'] },
-      { name: 'Lora', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal', 'italic'] },
-      { name: 'Sofia', provider: 'google', weights: [400], styles: ['normal'] }
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600], styles: ['normal'], subsets: ['latin'] }
     ]
   },
 

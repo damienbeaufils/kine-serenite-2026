@@ -204,7 +204,7 @@ const RETENTION = [
           <h3 class="m-0 font-serif text-[22px] leading-tight font-medium text-titre">
             Pourquoi je les recueille
           </h3>
-          <ul class="m-0 max-w-[780px] pl-5 text-[15px] leading-[1.6] text-texte-2 *:mb-1.5">
+          <ul class="m-0 max-w-[780px] list-[circle] pl-5 text-[15px] leading-[1.6] text-texte-2 *:mb-1.5">
             <li
               v-for="purpose in PURPOSES"
               :key="purpose"
@@ -236,7 +236,7 @@ const RETENTION = [
         <p class="m-0 max-w-[720px] text-[15px] leading-[1.6] text-texte-2">
           Souvent, c’est un enfant, un conjoint ou un ami qui m’écrit pour une personne malade. C’est tout à fait bienvenu.
         </p>
-        <ul class="m-0 max-w-[780px] pl-5 text-[15px] leading-[1.6] text-texte-2 *:mb-1.5">
+        <ul class="m-0 max-w-[780px] list-disc pl-5 text-[15px] leading-[1.6] text-texte-2 *:mb-1.5">
           <li
             v-for="item in RELATIVES"
             :key="item"
@@ -293,7 +293,7 @@ const RETENTION = [
         <h3 class="m-0 font-serif text-[22px] leading-tight font-medium text-titre">
           Vos droits
         </h3>
-        <ul class="m-0 max-w-[780px] pl-5 text-[15px] leading-[1.6] text-texte-2 *:mb-1.5">
+        <ul class="m-0 max-w-[780px] list-disc pl-5 text-[15px] leading-[1.6] text-texte-2 *:mb-1.5">
           <li>Consulter vos renseignements et en recevoir une copie, y compris dans un format informatique courant.</li>
           <li>Faire corriger un renseignement inexact, incomplet ou périmé.</li>
           <li>Retirer votre consentement ou demander la suppression de vos renseignements, sauf ceux que la loi m’oblige à conserver.</li>
