@@ -16,7 +16,7 @@ usePageSeo({
 
 const NBSP = '\u00A0'
 
-// Set on the first table-of-contents click, not on load: smooth scrolling for the whole visit would also animate the router's scroll into and out of this page.
+// Added on the first table-of-contents click: set on load, it would also animate the router's scroll when arriving on this page.
 const SMOOTH_SCROLL = 'motion-safe:scroll-smooth'
 const smoothScroll = () => document.documentElement.classList.add(SMOOTH_SCROLL)
 onBeforeUnmount(() => document.documentElement.classList.remove(SMOOTH_SCROLL))
