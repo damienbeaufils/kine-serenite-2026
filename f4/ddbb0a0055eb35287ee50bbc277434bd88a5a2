@@ -1,0 +1,19 @@
+app/pages/soins/massage-de-repit.vue
+  s_bf3dfc52f8f582::t_08e88aa484bdc8 57,73,131,181,204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f4ddbb0a0055eb35287ee50bbc277434bd88a5a2",
+  "prompts": {},
+  "sessions": {
+    "s_bf3dfc52f8f582": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b34c7d64-931d-423b-a9be-07375d42341b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
