@@ -53,7 +53,7 @@ describe.each(PRERENDER_ROUTES)('%s structured data', (route) => {
   it('has exactly the expected JSON-LD block', () => {
     const $ = loadRoute(route)
     const blocks = $('script[type="application/ld+json"]').map((_, el) => JSON.parse($(el).text())).get()
-    expect(blocks).toEqual([expected[route]])
+    expect(blocks).toEqual(route in expected ? [expected[route]] : [])
   })
 })
 

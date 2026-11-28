@@ -1,8 +1,11 @@
 // Also drives the tests: every listed route must match its entry in test/fixtures/seo-baseline.json.
 export const PRERENDER_ROUTES: string[] = [
   '/',
+  '/a-propos/',
+  '/demande-de-massage/',
   '/politiques-annulation-confidentialite/',
-  '/soins/massage-de-repit/'
+  '/soins/massage-de-repit/',
+  '/tarifs-et-lieux/'
 ]
 
 const LEGACY_TARGET = '/soins/massage-de-repit/'
