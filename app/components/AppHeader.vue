@@ -23,6 +23,15 @@ function onClick(event: MouseEvent) {
   if (open.value && !nav.value?.contains(event.target as Node)) open.value = false
 }
 
+function onFocusout(event: FocusEvent) {
+  if (!nav.value?.contains(event.relatedTarget as Node | null)) open.value = false
+}
+
+function onLinkClick(to: string) {
+  open.value = false
+  if (to === route.path) button.value?.focus()
+}
+
 onMounted(() => {
   document.addEventListener('keydown', onKeydown)
   document.addEventListener('click', onClick)
@@ -54,6 +63,7 @@ watch(() => route.fullPath, () => {
       ref="nav"
       aria-label="Menu principal"
       class="relative"
+      @focusout="onFocusout"
     >
       <button
         ref="button"
@@ -83,7 +93,7 @@ watch(() => route.fullPath, () => {
           <NuxtLink
             :to="link.to"
             class="flex min-h-11 items-center rounded-xl px-3 text-texte no-underline hover:text-titre aria-[current=page]:bg-fond aria-[current=page]:text-titre xl:block xl:min-h-0 xl:rounded-none xl:px-0 xl:aria-[current=page]:border-b-2 xl:aria-[current=page]:border-rose-fonce xl:aria-[current=page]:bg-transparent xl:aria-[current=page]:pb-1"
-            @click="open = false"
+            @click="onLinkClick(link.to)"
           >
             {{ link.label }}
           </NuxtLink>
@@ -92,7 +102,7 @@ watch(() => route.fullPath, () => {
           <NuxtLink
             to="/demande-de-massage/"
             class="mt-2 flex min-h-11 items-center justify-center rounded-full bg-action px-5 font-semibold text-white no-underline hover:bg-action-hover xl:mt-0"
-            @click="open = false"
+            @click="onLinkClick('/demande-de-massage/')"
           >
             Demander un massage
           </NuxtLink>
