@@ -1,75 +1,76 @@
-# Backend du formulaire de demande
+# Request form backend
 
-`Code.gs` est une application web Google Apps Script. Elle reçoit la demande du formulaire, vérifie le captcha Cloudflare Turnstile, valide les champs et envoie un courriel à Virginie. Elle ne garde rien : aucune donnée n'est stockée ni journalisée.
+`Code.gs` is a Google Apps Script web app. It receives a request from the form, checks the Cloudflare Turnstile captcha, validates the fields and emails Virginie. It keeps nothing: no data is stored or logged.
 
-Durée prévue : environ 15 minutes. Il faut un compte Google (celui qui recevra les demandes) et un compte Cloudflare gratuit.
+Setup takes about 15 minutes. You need the Google account that will receive the requests and a free Cloudflare account. The menu names below are the ones in the English interfaces of Cloudflare and Google.
 
-## 1. Créer le widget Turnstile
+## 1. Create the Turnstile widget
 
-1. Sur <https://dash.cloudflare.com>, ouvrir « Turnstile », puis « Add widget ».
-2. Nom : `kine-serenite`. Hostname : `kine-serenite.ca`. Mode : Managed.
-3. Noter la clé de site (« Site Key ») et la clé secrète (« Secret Key »).
+1. On <https://dash.cloudflare.com>, open "Turnstile", then "Add widget".
+2. Name: `kine-serenite`. Hostname: `kine-serenite.ca`. Mode: Managed.
+3. Write down the Site Key and the Secret Key.
 
-## 2. Créer le script
+## 2. Create the script
 
-1. Aller sur <https://script.google.com>, connecté avec le compte Google de Virginie, puis « Nouveau projet ».
-2. Renommer le projet : `Formulaire kine-serenite`.
-3. Supprimer le contenu de `Code.gs` et y coller celui de `form-backend/Code.gs`. Enregistrer.
-4. Menu « Paramètres du projet » (engrenage), section « Propriétés du script », « Ajouter une propriété du script » trois fois :
+1. Go to <https://script.google.com>, signed in to Virginie's Google account, and click "New project".
+2. Rename the project `kine-serenite-form`.
+3. Replace the contents of `Code.gs` with the contents of `form-backend/Code.gs`. Save.
+4. Open "Project Settings" (the gear icon). Under "Script Properties", click "Add script property" three times:
 
-   | Propriété | Valeur |
+   | Property | Value |
    | --- | --- |
-   | `RECIPIENT` | l'adresse qui reçoit les demandes |
-   | `TURNSTILE_SECRET` | la clé secrète Turnstile |
+   | `RECIPIENT` | the address that receives the requests |
+   | `TURNSTILE_SECRET` | the Turnstile secret key |
    | `ALLOWED_HOSTNAMES` | `kine-serenite.ca` |
 
-## 3. Déployer
+## 3. Deploy
 
-1. « Déployer », « Nouveau déploiement », roue dentée, « Application Web ».
-2. « Exécuter en tant que » : Moi. « Qui a accès » : Tout le monde.
-3. « Déployer », puis « Autoriser l'accès ». Google affiche « Google n'a pas validé cette application » : cliquer « Paramètres avancés », puis « Accéder à Formulaire kine-serenite (non sécurisé) », puis « Autoriser ». Le script ne fait qu'envoyer des courriels depuis ce compte, c'est pourquoi Google demande ce droit.
-4. Copier l'URL de l'application web (elle se termine par `/exec`).
+1. Click "Deploy", then "New deployment", the gear icon and "Web app".
+2. "Execute as": Me. "Who has access": Anyone.
+3. Click "Deploy", then "Authorize access". Google shows "Google hasn't verified this app": click "Advanced", then "Go to kine-serenite-form (unsafe)", then "Allow". The script only sends emails from this account, which is the permission Google is asking for.
+4. Copy the web app URL (it ends in `/exec`).
 
-## 4. Brancher le site
+## 4. Connect the site
 
-Dans `shared/utils/site.ts` :
+In `shared/utils/site.ts`, set `APPS_SCRIPT_URL` to the `/exec` URL from step 3. Then run `pnpm lint && pnpm typecheck && pnpm generate && pnpm test`.
 
-- `APPS_SCRIPT_URL` : l'URL `/exec` copiée à l'étape 3.
-- `TURNSTILE_SITE_KEY` : la clé de site de l'étape 1.
+## 5. Test locally
 
-Lancer `pnpm lint && pnpm typecheck && pnpm generate && pnpm test`, puis faire les tests de l'étape 5 avant de publier.
+All three script properties are required. If `TURNSTILE_SECRET` is missing, every request with a token gets `captcha`. If `ALLOWED_HOSTNAMES` is missing, every request with a token gets `server`. If `RECIPIENT` is missing, valid requests get `server`.
 
-## 5. Tester
+The real Turnstile keys only work on `kine-serenite.ca`, so local tests use Cloudflare's test keys. Set `TURNSTILE_SITE_KEY` in `site.ts` to the test site key `1x00000000000000000000AA` and `TURNSTILE_SECRET` to the test secret `1x0000000000000000000000000000000AA` (the captcha always passes). With a test key, Cloudflare always reports `example.com` as the hostname (see <https://developers.cloudflare.com/turnstile/troubleshooting/testing/>). Add `example.com` to `ALLOWED_HOSTNAMES` for the first four rows, then remove it for the last one. The secret `2x0000000000000000000000000000000AA` always fails the captcha. To keep test emails out of Virginie's inbox, set `RECIPIENT` to your own address while you test.
 
-Les trois propriétés du script sont obligatoires. Si l'une manque : `TURNSTILE_SECRET` donne `captcha` pour toute demande avec jeton, `ALLOWED_HOSTNAMES` donne `server` pour toute demande avec jeton, et `RECIPIENT` donne `server` pour les demandes valides.
+Run the tests on the site served locally (`pnpm generate && pnpm preview`, then <http://localhost:3001/demande-de-massage/>) and read the JSON response in the browser's Network tab. The page itself never sends a request with a missing field or a filled-in honeypot, so send those two by bypassing the form.
 
-Pour les tests du tableau, mettre temporairement dans `TURNSTILE_SECRET` la clé de test `1x0000000000000000000000000000000AA` (le captcha réussit toujours) et dans `TURNSTILE_SITE_KEY` la clé de site de test `1x00000000000000000000AA`. Avec une clé de test, Cloudflare répond toujours `example.com` comme hostname (voir <https://developers.cloudflare.com/turnstile/troubleshooting/testing/>) : ajouter donc `example.com` à `ALLOWED_HOSTNAMES` pour les quatre premières lignes, puis le retirer pour la dernière. Le secret `2x0000000000000000000000000000000AA` fait toujours échouer le captcha.
-
-Les tests se font depuis le site servi en local (`pnpm generate && pnpm preview`, puis <http://localhost:3001/demande-de-massage/>), en regardant l'onglet « Réseau » du navigateur pour la réponse JSON.
-
-| Cas | Attendu |
+| Case | Expected |
 | --- | --- |
-| Demande complète, secret `1x…AA`, `example.com` autorisé | Réponse `{"ok":true}`, un courriel reçu |
-| Champ obligatoire manquant (envoyé en contournant le formulaire) | `{"ok":false,"error":"validation"}`, aucun courriel |
-| Champ « site_web » rempli (piège à robots) | `{"ok":true}`, aucun courriel |
-| Secret `2x…AA` | `{"ok":false,"error":"captcha"}`, aucun courriel |
-| Secret `1x…AA` et `example.com` absent de `ALLOWED_HOSTNAMES` | `{"ok":false,"error":"captcha"}`, aucun courriel |
+| Complete request, secret `1x…AA`, `example.com` allowed | `{"ok":true}`, one email received |
+| Required field missing (sent by bypassing the form) | `{"ok":false,"error":"validation"}`, no email |
+| `site_web` field filled in (the bot trap, sent by bypassing the form) | `{"ok":true}`, no email |
+| Secret `2x…AA` | `{"ok":false,"error":"captcha"}`, no email |
+| Secret `1x…AA`, `example.com` not in `ALLOWED_HOSTNAMES` | `{"ok":false,"error":"captcha"}`, no email |
 
-Avant de publier, retirer `example.com` et remettre le vrai secret et la vraie clé de site. La vraie clé ne fonctionne que sur `kine-serenite.ca` : le test d'envoi réel se fait donc après la mise en ligne, sur <https://kine-serenite.ca/demande-de-massage/>. Envoyer une demande et vérifier dans la boîte de réception (pas dans les indésirables) que :
+The automated tests of `Code.gs` run with `pnpm vitest run test/form-backend.test.ts`.
 
-- le sujet est « Nouvelle demande de massage adapté » ;
-- « Répondre » s'adresse au courriel saisi dans le formulaire (Reply-To) ; sans courriel, il n'y a pas de Reply-To ;
-- le corps contient une ligne par champ : Pour, Nom, Courriel, Téléphone, Lieu du soin, Municipalité, Message.
+## 6. Go live
 
-Les tests automatiques de `Code.gs` se lancent avec `pnpm vitest run test/form-backend.test.ts`.
+1. In the script properties, set `TURNSTILE_SECRET` to the real secret key from step 1, `ALLOWED_HOSTNAMES` to `kine-serenite.ca` only, and `RECIPIENT` to Virginie's address. Property changes don't need a redeploy. If the test secret stays in place with `example.com` allowed, the captcha lets every bot through.
+2. In `shared/utils/site.ts`, set `TURNSTILE_SITE_KEY` to the real site key from step 1, and commit it with `APPS_SCRIPT_URL`. Both values are public: they ship in the page. The secret key never goes in the repo. On `main`, a test in `test/content.test.ts` fails while either value is still a placeholder.
+3. Once the site is live, send a request on <https://kine-serenite.ca/demande-de-massage/> and check in the inbox (not the spam folder) that:
 
-## Publier une nouvelle version
+   - the subject is « Nouvelle demande de massage adapté »
+   - "Reply" goes to the email address typed in the form (Reply-To), and a request without an email address has no Reply-To
+   - the body has one line per field: Pour, Nom, Courriel, Téléphone, Lieu du soin, Municipalité, Message
 
-Après une modification de `Code.gs` : coller le nouveau code, enregistrer, puis « Déployer », « Gérer les déploiements », crayon, « Version » : « Nouvelle version », « Déployer ». L'URL `/exec` reste la même. Un nouveau déploiement (« Nouveau déploiement ») créerait une autre URL à reporter dans `site.ts`.
+Once the real keys are in, the form fails locally: Cloudflare only accepts the real site key on `kine-serenite.ca`. To test locally again, go back to the test values from step 5.
 
-Changer une propriété du script (destinataire, clé secrète, hostnames) ne demande pas de redéploiement.
+## Publish a new version
 
-## Limites
+After changing `Code.gs`, paste the new code and save. Then click "Deploy", "Manage deployments", the pencil icon, set "Version" to "New version" and click "Deploy". The `/exec` URL stays the same. A "New deployment" would create a different URL, which you would then have to copy into `site.ts`.
 
-- Les courriels partent du compte Google de Virginie. Google plafonne l'envoi à environ 100 courriels par jour pour un compte gratuit, bien au-dessus des besoins.
-- Si le script plante ou si l'envoi échoue, le formulaire affiche son message d'erreur et la personne peut réessayer ou téléphoner.
+Changing a script property (recipient, secret key, hostnames) doesn't need a redeploy.
+
+## Limits
+
+- Emails go out from Virginie's Google account. Google caps a free account at about 100 emails a day, far more than the form needs.
+- If the script crashes or the email fails to send, the form shows its error message, and the visitor can try again or call.

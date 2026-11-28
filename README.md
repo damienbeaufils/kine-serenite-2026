@@ -36,7 +36,7 @@ A removed page goes into `LEGACY_REDIRECTS` in the same file. `nuxt generate` wr
 
 Both values are placeholders for now (a test echo script and Cloudflare's always-pass key). Replace them with the real Apps Script URL and Turnstile site key before merging to `main`; the steps are in `form-backend/README.md`. On `main`, a test in `test/content.test.ts` fails while either placeholder is still in place, so the deploy can't go out with them.
 
-The script and the Turnstile widget are set up following [`form-backend/README.md`](form-backend/README.md) (in French). The Turnstile script loads on this page only.
+The script and the Turnstile widget are set up following [`form-backend/README.md`](form-backend/README.md). The Turnstile script loads on this page only.
 
 ## Deployment
 
