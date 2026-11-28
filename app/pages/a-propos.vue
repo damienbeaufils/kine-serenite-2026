@@ -235,6 +235,6 @@ const TRAININGS: { year: string, title: string, school: string, hours: number, d
       </RmpqCard>
     </section>
 
-    <ContactBox phrase="Vous vous demandez si le massage de répit convient à vous ou à un proche&nbsp;? Écrivez-moi ou appelez-moi. Par téléphone, laissez-moi un message vocal." />
+    <ContactBox phrase="Vous vous demandez si le massage de répit est fait pour vous ou pour un proche&nbsp;? Écrivez-moi ou appelez-moi. Par téléphone, laissez-moi un message vocal." />
   </div>
 </template>

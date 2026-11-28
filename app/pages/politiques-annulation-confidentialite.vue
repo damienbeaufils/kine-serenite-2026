@@ -68,7 +68,7 @@ const RETENTION = [
         Politiques
       </h1>
       <p class="m-0 max-w-[680px] text-lg leading-[1.5] text-balance text-texte sm:text-xl">
-        Des règles claires, pour vous et pour vos proches.
+        Comment annuler ou déplacer un rendez-vous, et comment je protège vos renseignements et ceux de vos proches.
       </p>
       <nav
         aria-label="Sur cette page"
@@ -158,9 +158,6 @@ const RETENTION = [
       >
         Politique de confidentialité
       </h2>
-      <p class="mb-2.5 max-w-[640px] leading-[1.65] text-texte-2">
-        Vos renseignements, surtout ceux sur votre santé, sont précieux.
-      </p>
       <p class="mb-6 max-w-[640px] leading-[1.65] text-texte-2">
         Je recueille seulement les renseignements dont j’ai besoin pour vous offrir un soin sécuritaire, et je les protège comme le demande la loi québécoise sur la protection des renseignements personnels (Loi&nbsp;25).
       </p>

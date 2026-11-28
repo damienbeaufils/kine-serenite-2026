@@ -29,7 +29,7 @@ const NBSP = '\u00A0'
 const FAQ: { question: string, answer: string, link?: { text: string, to: string } }[] = [
   { question: `La personne doit-elle se déshabiller${NBSP}?`, answer: `Pas forcément. Elle reste habillée ou non, selon son confort${NBSP}: nous en décidons ensemble.` },
   { question: `Un proche peut-il rester pendant le massage${NBSP}?`, answer: 'Oui, si la personne massée le souhaite.' },
-  { question: `La personne ne peut plus s’exprimer. Est-ce possible${NBSP}?`, answer: `Oui. Le consentement est très important pour moi${NBSP}: personne n’est massé sans accord. Chaque fois qu’elle peut s’exprimer, je vérifie avec elle qu’elle souhaite recevoir le massage. Sinon, je m’adresse à son représentant.` },
+  { question: `La personne ne peut plus s’exprimer. Est-ce possible${NBSP}?`, answer: `Oui. Le consentement passe avant tout${NBSP}: personne n’est massé sans accord. Chaque fois que la personne peut s’exprimer, je vérifie avec elle qu’elle souhaite recevoir le massage. Sinon, je m’adresse à son représentant.` },
   { question: `Peut-on recevoir un massage pendant un traitement contre le cancer${NBSP}?`, answer: 'Oui. J’adapte le massage aux traitements et à l’état du jour. Dans certains cas, je demande aussi l’accord du médecin ou de l’équipe soignante.' },
   { question: `Combien de temps dure un massage${NBSP}?`, answer: `De 15 à 60${NBSP}minutes à domicile, de 30 à 60${NBSP}minutes sur table. Un premier massage court permet d’apprivoiser le toucher à votre rythme.` },
   { question: `Est-ce remboursé par les assurances${NBSP}?`, answer: 'Je remets des reçus en massothérapie pour fins d’assurances. Je suis membre du Réseau des massothérapeutes professionnels du Québec (RMPQ).' },
@@ -264,6 +264,6 @@ const FAQ: { question: string, answer: string, link?: { text: string, to: string
       </ul>
     </section>
 
-    <ContactBox phrase="Vous vous demandez si le massage de répit convient à vous ou à un proche&nbsp;? Écrivez-moi ou appelez-moi. Par téléphone, laissez-moi un message vocal." />
+    <ContactBox phrase="Vous vous demandez si le massage de répit est fait pour vous ou pour un proche&nbsp;? Écrivez-moi ou appelez-moi. Par téléphone, laissez-moi un message vocal." />
   </div>
 </template>

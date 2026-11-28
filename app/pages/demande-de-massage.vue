@@ -493,7 +493,7 @@ async function submit() {
             <h2 class="mb-1 font-serif text-2xl leading-[1.2] font-medium text-titre">
               Merci
             </h2>
-            <p>Merci, votre demande est bien reçue. Je vous réponds dès que possible, en général dans les 24&nbsp;heures (un peu plus la fin de semaine).</p>
+            <p>Votre demande est bien reçue. Je vous réponds dès que possible, en général dans les 24&nbsp;heures (un peu plus la fin de semaine).</p>
             <p>
               Si vous n’avez pas de nouvelles d’ici 2&nbsp;jours, appelez-moi au <a
                 href="tel:4187901294"
