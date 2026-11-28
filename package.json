@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "nuxt dev --port 3001",
     "generate": "nuxt generate",
+    "deploy:preview": "nuxt generate && printf '/*\\n  X-Robots-Tag: noindex\\n' > .output/public/_headers && pnpm dlx wrangler@4.168.0 pages deploy .output/public --project-name kine-serenite-apercu --branch main --commit-dirty=true",
     "preview": "serve .output/public --listen 3001 --config ../../serve.json",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
