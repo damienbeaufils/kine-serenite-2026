@@ -207,7 +207,7 @@ const RETENTION = [
           <h3 class="m-0 font-serif text-[22px] leading-tight font-medium text-titre">
             Pourquoi je les recueille
           </h3>
-          <ul class="m-0 max-w-[780px] list-[circle] pl-5 text-[15px] leading-[1.6] text-texte-2 *:mb-1.5">
+          <ul class="m-0 max-w-[780px] list-disc pl-5 text-[15px] leading-[1.6] text-texte-2 *:mb-1.5">
             <li
               v-for="purpose in PURPOSES"
               :key="purpose"
