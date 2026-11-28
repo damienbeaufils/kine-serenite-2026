@@ -30,3 +30,8 @@ docs/agents/
 .scratch/
 GLOSSARY.md
 docs/adr/
+
+# Local-only Impeccable design context
+PRODUCT.md
+DESIGN.md
+.impeccable/
