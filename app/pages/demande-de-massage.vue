@@ -13,7 +13,7 @@ usePageSeo({
   }
 })
 
-const NBSP = ' '
+const NBSP = '\u00A0'
 
 const POUR = [
   { value: 'moi', label: 'Moi' },

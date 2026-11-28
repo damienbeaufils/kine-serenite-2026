@@ -5,19 +5,19 @@ usePageSeo({
   path: '/tarifs-et-lieux/'
 })
 
-const NBSP = ' '
+const NBSP = '\u00A0'
 
 const HOME_PRICES = [
-  { duration: '15 à 20 min', price: `40${NBSP}$`, description: 'Un premier pas tout en douceur, pour apprivoiser le toucher à votre rythme.' },
-  { duration: '30 min', price: `55${NBSP}$`, description: 'Un moment de présence et de détente, là où vous en êtes aujourd’hui.' },
-  { duration: '45 min', price: `80${NBSP}$`, description: 'Du temps pour vraiment prendre soin de vous.' },
-  { duration: '60 min', price: `110${NBSP}$`, description: 'Une heure entière pour vous détendre, sans vous presser.' }
+  { duration: `15 à 20${NBSP}min`, price: `40${NBSP}$`, description: 'Un premier pas tout en douceur, pour apprivoiser le toucher à votre rythme.' },
+  { duration: `30${NBSP}min`, price: `55${NBSP}$`, description: 'Un moment de présence et de détente, là où vous en êtes aujourd’hui.' },
+  { duration: `45${NBSP}min`, price: `80${NBSP}$`, description: 'Du temps pour vraiment prendre soin de vous.' },
+  { duration: `60${NBSP}min`, price: `110${NBSP}$`, description: 'Une heure entière pour vous détendre, sans vous presser.' }
 ]
 
 const TABLE_PRICES = [
-  { duration: '30 min', price: `50${NBSP}$` },
-  { duration: '45 min', price: `75${NBSP}$` },
-  { duration: '60 min', price: `90${NBSP}$` }
+  { duration: `30${NBSP}min`, price: `50${NBSP}$` },
+  { duration: `45${NBSP}min`, price: `75${NBSP}$` },
+  { duration: `60${NBSP}min`, price: `90${NBSP}$` }
 ]
 
 const TRAVEL_FEES = [
@@ -176,7 +176,7 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
       >
         <li class="card">
           <h3 class="m-0 text-[13px] leading-[1.4] font-semibold tracking-[0.08em] text-rose-fonce uppercase">
-            30 à 60 min
+            30 à 60&nbsp;min
           </h3>
           <ul
             role="list"

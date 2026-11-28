@@ -32,7 +32,7 @@ export function validateDemande(fields: Demande): DemandeErrors {
   } else {
     if (courriel && !EMAIL_PATTERN.test(courriel)) errors.courriel = 'Vérifiez l’adresse courriel (exemple : nom@exemple.com).'
     if (telephone && !(digits.length === 10 || (digits.length === 11 && digits.startsWith('1')))) {
-      errors.telephone = 'Vérifiez le numéro de téléphone (10 chiffres).'
+      errors.telephone = 'Vérifiez le numéro de téléphone (10 chiffres).'
     }
   }
   if (!fields.lieu) errors.lieu = 'Choisissez le lieu du soin.'

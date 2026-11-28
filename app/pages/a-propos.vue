@@ -1,7 +1,7 @@
 <script setup lang="ts">
 usePageSeo({
   title: 'À propos – Virginie Dang, massothérapeute en massage de répit | Charlevoix',
-  description: 'Virginie Dang, massothérapeute depuis 2020 dans Charlevoix : parcours, approche douce et bienveillante, et plus de 1 500 heures de formation.',
+  description: 'Virginie Dang, massothérapeute depuis 2020 dans Charlevoix : parcours, approche douce et bienveillante, et plus de 1 500 heures de formation.',
   path: '/a-propos/',
   schema: {
     '@context': 'https://schema.org',
@@ -19,7 +19,7 @@ usePageSeo({
   }
 })
 
-const NBSP = ' '
+const NBSP = '\u00A0'
 
 const PILLS = [
   `Plus de 1${NBSP}500${NBSP}heures de formation`,
@@ -35,7 +35,7 @@ const JOURNEY = [
 ]
 
 const VALUES = [
-  { title: 'Douceur', text: 'Un toucher à votre rythme, adapté à votre confort et à votre état du jour. Le soin peut durer 15 minutes ou une heure.' },
+  { title: 'Douceur', text: `Un toucher à votre rythme, adapté à votre confort et à votre état du jour. Le soin peut durer 15${NBSP}minutes ou une heure.` },
   { title: 'Bienveillance', text: 'Une présence attentive, sans jugement, pour la personne massée comme pour ses proches.' },
   { title: 'Respect de l’autonomie', text: 'Vous décidez de ce qui vous fait du bien. Je m’adapte à votre position, à vos limites et à vos envies.' }
 ]

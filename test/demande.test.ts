@@ -67,14 +67,14 @@ describe('validateDemande', () => {
 
   it('rejects any other phone number', () => {
     for (const telephone of ['790-1294', '41879012945', '2-418-790-1294', '418-790-12945', 'abc']) {
-      expect(errorsFor({ courriel: '', telephone }), telephone).toEqual({ telephone: 'Vérifiez le numéro de téléphone (10 chiffres).' })
+      expect(errorsFor({ courriel: '', telephone }), telephone).toEqual({ telephone: 'Vérifiez le numéro de téléphone (10 chiffres).' })
     }
   })
 
   it('checks the email and the phone number separately when both are given', () => {
     expect(errorsFor({ courriel: 'marie', telephone: '790-1294' })).toEqual({
       courriel: 'Vérifiez l’adresse courriel (exemple : nom@exemple.com).',
-      telephone: 'Vérifiez le numéro de téléphone (10 chiffres).'
+      telephone: 'Vérifiez le numéro de téléphone (10 chiffres).'
     })
   })
 
