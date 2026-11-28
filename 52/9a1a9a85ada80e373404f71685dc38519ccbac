@@ -1,0 +1,28 @@
+test/output.test.ts
+  s_bf3dfc52f8f582::t_11f7133eef21f2 25
+test/assets.test.ts
+  s_bf3dfc52f8f582::t_b33894264cf0f5 31-36
+app/assets/css/main.css
+  s_bf3dfc52f8f582::t_9a12156ffccfc2 5-13,16-28,58-59,69-71,86-99,104-192
+test/head.test.ts
+  s_bf3dfc52f8f582::t_11f7133eef21f2 55
+nuxt.config.ts
+  s_bf3dfc52f8f582::t_04c210ac0dc719 26,55,135
+  s_bf3dfc52f8f582::t_e4593d4ac8f413 134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "529a1a9a85ada80e373404f71685dc38519ccbac",
+  "prompts": {},
+  "sessions": {
+    "s_bf3dfc52f8f582": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b34c7d64-931d-423b-a9be-07375d42341b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
