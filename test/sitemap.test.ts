@@ -6,12 +6,7 @@ import { loadRoute, readOutput } from './helpers/output'
 const EXPECTED: Record<string, number> = {
   'https://kine-serenite.ca/': 1,
   'https://kine-serenite.ca/politiques-annulation-confidentialite/': 0.7,
-  'https://kine-serenite.ca/soins/drainage-lymphatique/': 0.8,
-  'https://kine-serenite.ca/soins/massage-anti-stress/': 0.8,
-  'https://kine-serenite.ca/soins/massage-de-repit/': 0.8,
-  'https://kine-serenite.ca/soins/massage-deep-tissue/': 0.8,
-  'https://kine-serenite.ca/soins/massage-femme-enceinte/': 0.8,
-  'https://kine-serenite.ca/soins/orthotherapie-kinesitherapie-soin-therapeutique/': 0.8
+  'https://kine-serenite.ca/soins/massage-de-repit/': 0.8
 }
 
 describe('sitemap.xml', () => {
@@ -24,7 +19,7 @@ describe('sitemap.xml', () => {
     lastmod: $(el).find('lastmod').length
   })).get()
 
-  it('lists the 8 indexable pages, not the Thai massage page', () => {
+  it('lists the 3 indexable pages, not the legacy redirects', () => {
     expect(entries.map(entry => entry.loc).sort()).toEqual(Object.keys(EXPECTED).sort())
   })
 

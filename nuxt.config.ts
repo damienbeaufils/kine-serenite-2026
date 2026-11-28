@@ -1,6 +1,6 @@
 import type { PrerenderRoute } from 'nitropack'
 import { defineLocalBusiness } from 'nuxt-schema-org/schema'
-import { PRERENDER_ROUTES } from './shared/utils/routes'
+import { LEGACY_REDIRECTS, PRERENDER_ROUTES } from './shared/utils/routes'
 import { SITE_TITLE, SITE_URL } from './shared/utils/site'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -68,7 +68,8 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/': { sitemap: { priority: 1 } },
-    '/politiques-annulation-confidentialite': { sitemap: { priority: 0.7 } }
+    '/politiques-annulation-confidentialite': { sitemap: { priority: 0.7 } },
+    ...Object.fromEntries(Object.entries(LEGACY_REDIRECTS).map(([from, to]) => [from, { redirect: { to, statusCode: 301 } }]))
   },
 
   experimental: {
@@ -83,7 +84,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: [...PRERENDER_ROUTES, '/sitemap.xml', '/erreur-404/']
+      routes: [...PRERENDER_ROUTES, ...Object.keys(LEGACY_REDIRECTS), '/sitemap.xml', '/erreur-404/']
     },
     hooks: {
       // `nuxt generate` prerenders /404.html as an empty SPA shell. Write the server-rendered
@@ -179,8 +180,6 @@ export default defineNuxtConfig({
   sitemap: {
     xsl: false,
     exclude: [
-      '/soins/massage-thailandais-sur-table',
-      '/soins/massage-thailandais-sur-table/**',
       '/erreur-404',
       '/erreur-404/**'
     ],
