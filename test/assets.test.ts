@@ -17,9 +17,9 @@ describe('fonts', () => {
 
   it('self-hosts Literata and Inter', () => {
     const faces = fontFaces(css)
-    expect(faces.some(face => /font-family:\s*["']?Literata["']?\s*;/.test(face) && /url\(\.\.\/_fonts\//.test(face))).toBe(true)
-    expect(faces.some(face => /font-family:\s*["']?Inter["']?\s*;/.test(face) && /url\(\.\.\/_fonts\//.test(face))).toBe(true)
-    expect(files.some(file => relative(OUTPUT_DIR, file).startsWith('_fonts/') && file.endsWith('.woff2'))).toBe(true)
+    expect(faces.some(face => /font-family:\s*["']?Literata["']?\s*;/.test(face) && /url\(\/_nuxt\/fonts\//.test(face))).toBe(true)
+    expect(faces.some(face => /font-family:\s*["']?Inter["']?\s*;/.test(face) && /url\(\/_nuxt\/fonts\//.test(face))).toBe(true)
+    expect(files.some(file => relative(OUTPUT_DIR, file).startsWith('_nuxt/fonts/') && file.endsWith('.woff2'))).toBe(true)
   })
 })
 
