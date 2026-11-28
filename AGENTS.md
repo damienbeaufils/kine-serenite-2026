@@ -12,7 +12,7 @@ kine-serenite.ca is a static Nuxt 4 site built with Tailwind 4 and Nuxt UI, prer
 
 - Every page is prerendered and nothing runs on a server in production. Don't add server routes or API endpoints, because GitHub Pages can't serve them.
 - The request form posts to a Google Apps Script web app (`APPS_SCRIPT_URL` in `shared/utils/site.ts`). That is still no server route: the endpoint lives outside the site.
-- Cloudflare Turnstile is the only third-party script, loaded on `/demande-de-massage/` only. `test/assets.test.ts` fails on any other.
+- Cloudflare Turnstile is the only third-party script, loaded on `/demande-de-massage/` only. `test/assets.test.ts` fails if Turnstile loads on another page or if anything loads from Google Fonts or jsDelivr.
 - Icons are bundled at build time from the installed `@iconify-json/*` collections, and there is no icon API to fall back on. Nuxt Icon finds them by scanning the source and only sees names written out in full, so write `i-mdi-phone` rather than building a name from a variable.
 - Every internal URL ends with `/`: links, canonicals, the routes in `shared/utils/routes.ts` and the URLs in the sitemap test.
 
