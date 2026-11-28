@@ -38,6 +38,11 @@ describe('validateDemande', () => {
     expect(errorsFor({ pour: 'moi' })).toEqual({})
   })
 
+  it('limits the message to 1000 characters', () => {
+    expect(errorsFor({ message: 'x'.repeat(1000) })).toEqual({})
+    expect(errorsFor({ message: 'x'.repeat(1001) })).toHaveProperty('message')
+  })
+
   it('requires a name that is not only spaces', () => {
     expect(errorsFor({ nom: '   ' })).toHaveProperty('nom')
   })

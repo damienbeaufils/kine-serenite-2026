@@ -41,19 +41,21 @@ Lancer `pnpm lint && pnpm typecheck && pnpm generate && pnpm test`, puis publier
 
 ## 5. Tester
 
-Pour les cinq premiers tests, on peut mettre temporairement dans `TURNSTILE_SECRET` la clé de test `1x0000000000000000000000000000000AA` (le captcha réussit toujours), ou `2x0000000000000000000000000000000AA` (il échoue toujours), et dans `TURNSTILE_SITE_KEY` la clé de site de test `1x00000000000000000000AA`. Pour le test « hostname refusé », laisser la clé de test et retirer le domaine testé de `ALLOWED_HOSTNAMES`. À la fin, remettre les vraies valeurs.
+Les trois propriétés du script sont obligatoires : si l'une manque (par exemple `ALLOWED_HOSTNAMES`), toutes les demandes répondent `server`.
+
+Pour les tests du tableau, mettre temporairement dans `TURNSTILE_SECRET` la clé de test `1x0000000000000000000000000000000AA` (le captcha réussit toujours) et dans `TURNSTILE_SITE_KEY` la clé de site de test `1x00000000000000000000AA`. Avec une clé de test, Cloudflare répond toujours `example.com` comme hostname (voir <https://developers.cloudflare.com/turnstile/troubleshooting/testing/>) : ajouter donc `example.com` à `ALLOWED_HOSTNAMES` pour les quatre premières lignes, puis le retirer pour la dernière. Le secret `2x0000000000000000000000000000000AA` fait toujours échouer le captcha.
 
 Les tests se font depuis le formulaire (page `/demande-de-massage/`), en regardant l'onglet « Réseau » du navigateur pour la réponse JSON.
 
 | Cas | Attendu |
 | --- | --- |
-| Demande complète, secret `1x…AA` | Réponse `{"ok":true}`, un courriel reçu |
+| Demande complète, secret `1x…AA`, `example.com` autorisé | Réponse `{"ok":true}`, un courriel reçu |
 | Champ obligatoire manquant (envoyé en contournant le formulaire) | `{"ok":false,"error":"validation"}`, aucun courriel |
 | Champ « site_web » rempli (piège à robots) | `{"ok":true}`, aucun courriel |
 | Secret `2x…AA` | `{"ok":false,"error":"captcha"}`, aucun courriel |
-| Hostname absent de `ALLOWED_HOSTNAMES` | `{"ok":false,"error":"captcha"}`, aucun courriel |
+| Secret `1x…AA` et `example.com` absent de `ALLOWED_HOSTNAMES` | `{"ok":false,"error":"captcha"}`, aucun courriel |
 
-Test d'envoi réel, avec le vrai secret et la vraie clé de site : envoyer une demande et vérifier dans la boîte de réception (pas dans les indésirables) que :
+Test d'envoi réel, après avoir retiré `example.com` et remis le vrai secret et la vraie clé de site : envoyer une demande et vérifier dans la boîte de réception (pas dans les indésirables) que :
 
 - le sujet est « Nouvelle demande de massage adapté » ;
 - « Répondre » s'adresse au courriel saisi dans le formulaire (Reply-To) ; sans courriel, il n'y a pas de Reply-To ;
