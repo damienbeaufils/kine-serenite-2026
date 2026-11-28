@@ -116,6 +116,7 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
           </h3>
           <span class="font-serif text-[32px] leading-none font-medium text-titre sm:text-4xl">{{ item.price }}</span>
           <span class="text-[15px] leading-[1.55] text-texte-2">{{ item.description }}</span>
+          {{ ' ' }}
         </li>
       </ul>
     </section>
@@ -140,6 +141,7 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
         <li class="card bg-rose-pale">
           <span class="font-serif text-[32px] leading-none font-medium text-titre sm:text-4xl">10&nbsp;$</span>
           <span class="text-[15px] leading-[1.55] text-texte-2">Clermont, Sainte-Agnès, <span class="whitespace-nowrap">La Malbaie – centre-ville</span>, Pointe-au-Pic, Cap-à-l’Aigle</span>
+          {{ ' ' }}
         </li>
         <li
           v-for="item in TRAVEL_FEES"
@@ -148,6 +150,7 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
         >
           <span class="font-serif text-[32px] leading-none font-medium text-titre sm:text-4xl">{{ item.fee }}</span>
           <span class="text-[15px] leading-[1.55] text-texte-2">{{ item.places }}</span>
+          {{ ' ' }}
         </li>
       </ul>
     </section>
@@ -186,6 +189,7 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
             >
               <span>{{ item.duration }}</span>
               <span class="font-serif text-[26px] leading-[1.1] font-medium text-titre">{{ item.price }}</span>
+              {{ ' ' }}
             </li>
           </ul>
           <span class="text-[15px] leading-[1.55] text-texte-2">Le soin Virginie&nbsp;: massage suédois, tissus profonds et thaïlandais.</span>
@@ -195,6 +199,7 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
               Pour les mêmes personnes qu’à domicile&nbsp;: aînés, handicap, maladie neurodégénérative, cancer, soins palliatifs et proches aidants.
             </p>
           </div>
+          {{ ' ' }}
         </li>
         <li
           v-for="location in LOCATIONS"
@@ -218,7 +223,9 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
                   v-for="(line, i) in row.lines"
                   :key="i"
                 >
-                  <br v-if="i > 0"><span :class="{ 'text-[14px]': line.note }"><template
+                  <template v-if="i > 0">
+                    {{ ' ' }}<br>
+                  </template><span :class="{ 'text-[14px]': line.note }"><template
                     v-for="(part, j) in line.parts"
                     :key="j"
                   ><NuxtLink
@@ -232,6 +239,7 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
                   >{{ part.text }}</a><template v-else>{{ part }}</template></template></span>
                 </template>
               </dd>
+              {{ ' ' }}
             </div>
           </dl>
         </li>
