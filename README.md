@@ -42,14 +42,6 @@ The script and the Turnstile widget are set up following [`form-backend/README.m
 
 Every push runs lint, typecheck, generate and tests. A push to `main` then deploys `.output/public` to GitHub Pages. The custom domain `kine-serenite.ca` is set in the repository's Pages settings; the `CNAME` file in `public/` is kept for reference only.
 
-## Preview deploy
-
-```bash
-pnpm deploy:preview
-```
-
-Builds the site and publishes it to the Cloudflare Pages project `kine-serenite-apercu`, at https://kine-serenite-apercu.pages.dev/. It adds an `X-Robots-Tag: noindex` header, so search engines skip it. It needs a Cloudflare login (`wrangler` runs through `pnpm dlx`). The widget's hostnames must include `kine-serenite-apercu.pages.dev` for the form to work there.
-
 ## Notes
 
 - The tests compare each page's text with `test/fixtures/seo-baseline.json`, reviewed against the client's copy. After a copy edit, regenerate the route's `text` from the build, check it line by line against the new copy, then commit it; after a price change, also update the rate literals in `test/content.test.ts`.

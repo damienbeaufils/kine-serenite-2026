@@ -7,7 +7,7 @@ Durée prévue : environ 15 minutes. Il faut un compte Google (celui qui recevra
 ## 1. Créer le widget Turnstile
 
 1. Sur <https://dash.cloudflare.com>, ouvrir « Turnstile », puis « Add widget ».
-2. Nom : `kine-serenite`. Hostnames : `kine-serenite.ca` et `kine-serenite-apercu.pages.dev`. Mode : Managed.
+2. Nom : `kine-serenite`. Hostname : `kine-serenite.ca`. Mode : Managed.
 3. Noter la clé de site (« Site Key ») et la clé secrète (« Secret Key »).
 
 ## 2. Créer le script
@@ -21,7 +21,7 @@ Durée prévue : environ 15 minutes. Il faut un compte Google (celui qui recevra
    | --- | --- |
    | `RECIPIENT` | l'adresse qui reçoit les demandes |
    | `TURNSTILE_SECRET` | la clé secrète Turnstile |
-   | `ALLOWED_HOSTNAMES` | `kine-serenite.ca,kine-serenite-apercu.pages.dev` |
+   | `ALLOWED_HOSTNAMES` | `kine-serenite.ca` |
 
 ## 3. Déployer
 
@@ -37,7 +37,7 @@ Dans `shared/utils/site.ts` :
 - `APPS_SCRIPT_URL` : l'URL `/exec` copiée à l'étape 3.
 - `TURNSTILE_SITE_KEY` : la clé de site de l'étape 1.
 
-Lancer `pnpm lint && pnpm typecheck && pnpm generate && pnpm test`, puis publier.
+Lancer `pnpm lint && pnpm typecheck && pnpm generate && pnpm test`, puis faire les tests de l'étape 5 avant de publier.
 
 ## 5. Tester
 
@@ -45,7 +45,7 @@ Les trois propriétés du script sont obligatoires. Si l'une manque : `TURNSTILE
 
 Pour les tests du tableau, mettre temporairement dans `TURNSTILE_SECRET` la clé de test `1x0000000000000000000000000000000AA` (le captcha réussit toujours) et dans `TURNSTILE_SITE_KEY` la clé de site de test `1x00000000000000000000AA`. Avec une clé de test, Cloudflare répond toujours `example.com` comme hostname (voir <https://developers.cloudflare.com/turnstile/troubleshooting/testing/>) : ajouter donc `example.com` à `ALLOWED_HOSTNAMES` pour les quatre premières lignes, puis le retirer pour la dernière. Le secret `2x0000000000000000000000000000000AA` fait toujours échouer le captcha.
 
-Les tests se font depuis le formulaire (page `/demande-de-massage/`), en regardant l'onglet « Réseau » du navigateur pour la réponse JSON.
+Les tests se font depuis le site servi en local (`pnpm generate && pnpm preview`, puis <http://localhost:3001/demande-de-massage/>), en regardant l'onglet « Réseau » du navigateur pour la réponse JSON.
 
 | Cas | Attendu |
 | --- | --- |
@@ -55,7 +55,7 @@ Les tests se font depuis le formulaire (page `/demande-de-massage/`), en regarda
 | Secret `2x…AA` | `{"ok":false,"error":"captcha"}`, aucun courriel |
 | Secret `1x…AA` et `example.com` absent de `ALLOWED_HOSTNAMES` | `{"ok":false,"error":"captcha"}`, aucun courriel |
 
-Test d'envoi réel, après avoir retiré `example.com` et remis le vrai secret et la vraie clé de site : envoyer une demande et vérifier dans la boîte de réception (pas dans les indésirables) que :
+Avant de publier, retirer `example.com` et remettre le vrai secret et la vraie clé de site. La vraie clé ne fonctionne que sur `kine-serenite.ca` : le test d'envoi réel se fait donc après la mise en ligne, sur <https://kine-serenite.ca/demande-de-massage/>. Envoyer une demande et vérifier dans la boîte de réception (pas dans les indésirables) que :
 
 - le sujet est « Nouvelle demande de massage adapté » ;
 - « Répondre » s'adresse au courriel saisi dans le formulaire (Reply-To) ; sans courriel, il n'y a pas de Reply-To ;

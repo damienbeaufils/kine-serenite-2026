@@ -31,7 +31,7 @@ function post(body: unknown): { ok: boolean, error?: string } {
   const sandbox = {
     PropertiesService: {
       getScriptProperties: () => ({
-        getProperty: (key: string) => ({ RECIPIENT: 'virginie@exemple.com', TURNSTILE_SECRET: 'secret', ALLOWED_HOSTNAMES: 'kine-serenite.ca, kine-serenite-apercu.pages.dev' })[key]
+        getProperty: (key: string) => ({ RECIPIENT: 'virginie@exemple.com', TURNSTILE_SECRET: 'secret', ALLOWED_HOSTNAMES: 'kine-serenite.ca, www.kine-serenite.ca' })[key]
       })
     },
     UrlFetchApp: {
@@ -110,8 +110,8 @@ describe('form backend doPost', () => {
     expect(post({ ...valid, nom: 'x'.repeat(200), municipalite: 'x'.repeat(200), courriel: `${'x'.repeat(188)}@exemple.com` })).toEqual({ ok: true })
   })
 
-  it('accepts the preview hostname', () => {
-    siteverify = () => ({ success: true, hostname: 'kine-serenite-apercu.pages.dev' })
+  it('accepts every hostname in the list', () => {
+    siteverify = () => ({ success: true, hostname: 'www.kine-serenite.ca' })
     expect(post(valid)).toEqual({ ok: true })
   })
 
