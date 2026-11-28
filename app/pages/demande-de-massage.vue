@@ -348,7 +348,7 @@ async function submit() {
                     id="aide-lieu"
                     :class="classes.help"
                   >
-                    Sur table à La Malbaie&nbsp;: appelez la clinique France Roy au <a
+                    Sur table à <span class="whitespace-nowrap">La Malbaie</span>&nbsp;: appelez la clinique France Roy au <a
                       href="tel:4186653980"
                       class="whitespace-nowrap text-action-hover underline"
                     >418-665-3980</a>.
@@ -377,7 +377,7 @@ async function submit() {
                     id="aide-municipalite"
                     :class="classes.help"
                   >
-                    Entre Baie-Saint-Paul et Saint-Siméon.
+                    Entre <span class="whitespace-nowrap">Baie-Saint-Paul</span> et <span class="whitespace-nowrap">Saint-Siméon</span>.
                   </p>
                   <span
                     id="err-municipalite"
@@ -548,7 +548,7 @@ async function submit() {
               Bureau de Clermont&nbsp;: <a
                 href="tel:4187901294"
                 class="whitespace-nowrap"
-              >418-790-1294</a> ou ce formulaire.{{ ' ' }}<br>Clinique France Roy, La Malbaie&nbsp;: <a
+              >418-790-1294</a> ou ce formulaire.{{ ' ' }}<br>Clinique France Roy, <span class="whitespace-nowrap">La Malbaie</span>&nbsp;: <a
                 href="tel:4186653980"
                 class="whitespace-nowrap"
               >418-665-3980</a>.

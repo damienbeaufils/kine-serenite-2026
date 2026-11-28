@@ -83,7 +83,7 @@ const TRAININGS: { year: string, title: string, school: string, hours: number, d
           Bonjour, je suis Virginie
         </h1>
         <p class="m-0 text-lg leading-[1.5] text-texte sm:text-xl">
-          Massothérapeute à Clermont et à La Malbaie, je me déplace aussi (sans table de massage) à domicile, en CHSLD et à l’hôpital, pour masser les personnes malades, en situation de handicap ou âgées, et leurs proches aidants.
+          Massothérapeute à Clermont et à <span class="whitespace-nowrap">La Malbaie</span>, je me déplace aussi (sans table de massage) à domicile, en CHSLD et à l’hôpital, pour masser les personnes malades, en situation de handicap ou âgées, et leurs proches aidants.
         </p>
         <p class="m-0">
           <a

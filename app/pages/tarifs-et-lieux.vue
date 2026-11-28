@@ -21,12 +21,14 @@ const TABLE_PRICES = [
 ]
 
 const TRAVEL_FEES = [
-  { fee: `20${NBSP}$`, places: 'Saint-Fidèle, Saint-Hilarion, Notre-Dame-des-Monts, Saint-Aimé-des-Lacs' },
-  { fee: `30${NBSP}$`, places: 'Baie-Saint-Paul, Saint-Siméon, Les Éboulements, Saint-Irénée' }
+  { fee: `10${NBSP}$`, places: ['Clermont', 'Sainte-Agnès', 'La Malbaie – centre-ville', 'Pointe-au-Pic', 'Cap-à-l’Aigle'] },
+  { fee: `20${NBSP}$`, places: ['Saint-Fidèle', 'Saint-Hilarion', 'Notre-Dame-des-Monts', 'Saint-Aimé-des-Lacs'] },
+  { fee: `30${NBSP}$`, places: ['Baie-Saint-Paul', 'Saint-Siméon', 'Les Éboulements', 'Saint-Irénée'] }
 ]
 
-interface Link { text: string, href?: string, to?: string }
-interface Line { parts: (string | Link)[], note?: boolean }
+// A part with neither `to` nor `href` is plain text that must not wrap.
+interface Part { text: string, href?: string, to?: string }
+interface Line { parts: (string | Part)[], note?: boolean }
 
 const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = [
   {
@@ -56,7 +58,7 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
   {
     name: 'Clinique de physiothérapie France Roy',
     rows: [
-      { label: 'Adresse', lines: [{ parts: ['425 boulevard de Comporté, La Malbaie'] }] },
+      { label: 'Adresse', lines: [{ parts: ['425 boulevard de Comporté, ', { text: 'La Malbaie' }] }] },
       {
         label: 'Horaire',
         lines: [
@@ -132,24 +134,22 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
         Frais de déplacement
       </h2>
       <p class="mb-6 max-w-[640px] leading-[1.65] text-texte-2">
-        Ces frais s’ajoutent au tarif du massage à domicile, en CHSLD ou à l’hôpital. Secteur desservi&nbsp;: région de Charlevoix, entre Baie-Saint-Paul et Saint-Siméon.
+        Ces frais s’ajoutent au tarif du massage à domicile, en CHSLD ou à l’hôpital. Secteur desservi&nbsp;: région de Charlevoix, entre <span class="whitespace-nowrap">Baie-Saint-Paul</span> et <span class="whitespace-nowrap">Saint-Siméon</span>.
       </p>
       <ul
         role="list"
         class="m-0 grid list-none grid-cols-1 gap-4 p-0 lg:grid-cols-3"
       >
-        <li class="card bg-rose-pale">
-          <span class="font-serif text-[32px] leading-none font-medium text-titre sm:text-4xl">10&nbsp;$</span>
-          <span class="text-[15px] leading-[1.55] text-texte-2">Clermont, Sainte-Agnès, <span class="whitespace-nowrap">La Malbaie – centre-ville</span>, Pointe-au-Pic, Cap-à-l’Aigle</span>
-          {{ ' ' }}
-        </li>
         <li
           v-for="item in TRAVEL_FEES"
           :key="item.fee"
           class="card bg-rose-pale"
         >
           <span class="font-serif text-[32px] leading-none font-medium text-titre sm:text-4xl">{{ item.fee }}</span>
-          <span class="text-[15px] leading-[1.55] text-texte-2">{{ item.places }}</span>
+          <span class="text-[15px] leading-[1.55] text-texte-2"><template
+            v-for="(place, i) in item.places"
+            :key="place"
+          >{{ i > 0 ? ', ' : '' }}<span class="whitespace-nowrap">{{ place }}</span></template></span>
           {{ ' ' }}
         </li>
       </ul>
@@ -165,7 +165,7 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
         id="sur-table"
         class="mb-2 font-serif text-2xl leading-[1.2] font-medium text-titre sm:text-[28px]"
       >
-        Sur table, à Clermont ou à La Malbaie
+        Sur table, à Clermont ou à <span class="whitespace-nowrap">La Malbaie</span>
       </h2>
       <p class="mb-6 max-w-[640px] leading-[1.65] text-texte-2">
         À mon bureau de Clermont ou à la clinique de physiothérapie France Roy, pour les personnes qui peuvent se déplacer et s’installer sur une table de massage.
@@ -233,10 +233,13 @@ const LOCATIONS: { name: string, rows: { label: string, lines: Line[] }[] }[] = 
                     :to="part.to"
                     class="whitespace-nowrap text-texte-peche underline"
                   >{{ part.text }}</NuxtLink><a
-                    v-else-if="typeof part !== 'string'"
+                    v-else-if="typeof part !== 'string' && part.href"
                     :href="part.href"
                     class="whitespace-nowrap text-texte-peche underline"
-                  >{{ part.text }}</a><template v-else>{{ part }}</template></template></span>
+                  >{{ part.text }}</a><span
+                    v-else-if="typeof part !== 'string'"
+                    class="whitespace-nowrap"
+                  >{{ part.text }}</span><template v-else>{{ part }}</template></template></span>
                 </template>
               </dd>
               {{ ' ' }}

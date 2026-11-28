@@ -96,7 +96,7 @@ const FAQ: { question: string, answer: string, link?: { text: string, to: string
         Là où vous êtes
       </h2>
       <p class="mb-5 max-w-[640px] leading-[1.65] text-texte-2">
-        Je me déplace sans table de massage, entre Baie-Saint-Paul et Saint-Siméon, du lundi au jeudi, sur demande. Je masse la personne dans son lit, son fauteuil ou sa chaise roulante. Je vous reçois aussi sur table.
+        Je me déplace sans table de massage, entre <span class="whitespace-nowrap">Baie-Saint-Paul</span> et <span class="whitespace-nowrap">Saint-Siméon</span>, du lundi au jeudi, sur demande. Je masse la personne dans son lit, son fauteuil ou sa chaise roulante. Je vous reçois aussi sur table.
       </p>
       <ul
         role="list"
@@ -131,7 +131,7 @@ const FAQ: { question: string, answer: string, link?: { text: string, to: string
             Sur table
           </h3>
           <p class="mb-0 text-[15px] leading-[1.55] text-texte-2">
-            À mon bureau de Clermont ou à la clinique France Roy, à La Malbaie, si vous pouvez vous installer sur une table. Mes principales techniques&nbsp;: massage suédois, tissus profonds et thaïlandais, ce que j’appelle le soin Virginie.
+            À mon bureau de Clermont ou à la clinique France Roy, à <span class="whitespace-nowrap">La Malbaie</span>, si vous pouvez vous installer sur une table. Mes principales techniques&nbsp;: massage suédois, tissus profonds et thaïlandais, ce que j’appelle le soin Virginie.
           </p>
         </li>
       </ul>

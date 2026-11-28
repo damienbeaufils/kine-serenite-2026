@@ -21,7 +21,7 @@ usePageSeo({
   <div class="relative leading-[normal]">
     <DecorCircles home />
     <section class="relative mx-auto flex max-w-[760px] flex-col items-center gap-6 px-5 pt-9 pb-9 text-center sm:gap-7 sm:px-8 sm:pt-14 sm:pb-10">
-      <span class="eyebrow">Sur table à Clermont et à La Malbaie · À domicile, en CHSLD, à l’hôpital</span>
+      <span class="eyebrow">Sur table à Clermont et à <span class="whitespace-nowrap">La Malbaie</span> · À domicile, en CHSLD, à l’hôpital</span>
       <h1 class="font-serif text-[28px] leading-[1.2] font-medium text-balance text-titre sm:text-[34px]">
         Massothérapeute spécialisée en massage de répit
       </h1>
@@ -70,7 +70,7 @@ usePageSeo({
             À domicile, en CHSLD ou à l’hôpital
           </h3>
           <p class="mb-0 text-[15px] leading-[1.55] text-texte-2">
-            Massage de répit sans table, dans le lit, le fauteuil ou la chaise roulante, entre Baie-Saint-Paul et Saint-Siméon.
+            Massage de répit sans table, dans le lit, le fauteuil ou la chaise roulante, entre <span class="whitespace-nowrap">Baie-Saint-Paul</span> et <span class="whitespace-nowrap">Saint-Siméon</span>.
           </p>
           <p class="mt-1.5 mb-0 text-[15px] leading-[1.55] text-texte-2">
             De 15 à 60&nbsp;minutes.
@@ -85,7 +85,7 @@ usePageSeo({
         <li class="card gap-1.5 p-5 text-left sm:px-6 sm:py-[22px]">
           <span class="eyebrow text-xs">Vous venez à moi</span>
           <h3 class="font-serif text-[22px] leading-tight font-medium text-titre">
-            Sur table, à Clermont ou à La Malbaie
+            Sur table, à Clermont ou à <span class="whitespace-nowrap">La Malbaie</span>
           </h3>
           <p class="mb-0 text-[15px] leading-[1.55] text-texte-2">
             Massage de répit sur table, à mon bureau de Clermont ou à la clinique de physiothérapie France Roy.
