@@ -41,6 +41,18 @@ describe('home page', () => {
   })
 })
 
+describe('à propos page', () => {
+  const $ = loadRoute('/a-propos/')
+
+  it('has the formations anchor on a 12-entry ordered list', () => {
+    expect($('main h2#formations ~ ol > li')).toHaveLength(12)
+  })
+
+  it('lists the three values', () => {
+    expect($('main #approche ~ ul > li')).toHaveLength(3)
+  })
+})
+
 describe('massage de répit page', () => {
   const $ = loadRoute('/soins/massage-de-repit/')
 

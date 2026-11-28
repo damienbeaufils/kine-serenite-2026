@@ -1,5 +1,6 @@
 export const IMAGE_ALT = {
   'reseau-massotherapeutes.png': 'Membre du Réseau des massothérapeutes professionnels du Québec',
+  'virginie_dang_photo_profil.jpg': 'Virginie Dang, massothérapeute',
   'drainage_lymphatique.jpg': 'Drainage lymphatique : mains massant délicatement la main et le poignet d’une personne allongée',
   'kinesitherapie_therapeutique.jpg': 'Soin thérapeutique : massothérapeute travaillant l’omoplate d’une personne allongée sur le ventre',
   'massage_anti-stress.jpg': 'Massage anti-stress : mains enveloppant le pied d’une personne allongée',

@@ -38,6 +38,20 @@ const expected: Record<string, object> = {
       ['Sur table, 60', 90]
     ].map(([name, price]) => ({ '@type': 'Offer', 'name': `${name}${NBSP}minutes`, 'price': String(price), 'priceCurrency': 'CAD' }))
   },
+  '/a-propos/': {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    'url': 'https://kine-serenite.ca/a-propos/',
+    'inLanguage': 'fr-CA',
+    'mainEntity': {
+      '@type': 'Person',
+      'name': 'Virginie Dang',
+      'jobTitle': 'Massothérapeute',
+      'worksFor': { '@type': 'HealthAndBeautyBusiness', 'name': 'Kiné-Sérénité', 'url': 'https://kine-serenite.ca/' },
+      'memberOf': { '@type': 'Organization', 'name': 'Réseau des massothérapeutes professionnels du Québec' },
+      'areaServed': 'Charlevoix, Québec'
+    }
+  },
   '/politiques-annulation-confidentialite/': {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
