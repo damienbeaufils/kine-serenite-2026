@@ -139,10 +139,10 @@ const FAQ: { question: string, answer: string, link?: { text: string, to: string
         <NuxtLink
           to="/tarifs-et-lieux/"
           class="btn-secondary"
-        >Voir les tarifs, les frais de déplacement et les horaires <span
+        ><span>Voir les tarifs, les frais de déplacement et les horaires <span
           class="btn-arrow"
           aria-hidden="true"
-        >→</span></NuxtLink>
+        >→</span></span></NuxtLink>
       </p>
     </section>
 

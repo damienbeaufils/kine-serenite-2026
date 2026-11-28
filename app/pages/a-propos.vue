@@ -89,10 +89,10 @@ const TRAININGS: { year: string, title: string, school: string, hours: number, d
           <a
             href="https://www.gorendezvous.com/virginiedang"
             class="btn-secondary"
-          >Lire les avis de mes clients sur Gorendezvous <span
+          ><span>Lire les avis de mes clients sur Gorendezvous <span
             class="btn-arrow"
             aria-hidden="true"
-          >→</span></a>
+          >→</span></span></a>
         </p>
         <ul
           role="list"
