@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PRERENDER_ROUTES } from '../shared/utils/routes'
-import { SITE_TITLE } from '../shared/utils/site'
+import { SITE_NAME } from '../shared/utils/site'
 import { baseline } from './helpers/baseline'
 import { loadRoute, normalize } from './helpers/output'
 
@@ -31,9 +31,9 @@ describe('site-wide head', () => {
 
   it('keeps the web-app and Open Graph site tags', () => {
     expect(content('meta[name="mobile-web-app-capable"]')).toBe('yes')
-    expect(content('meta[name="apple-mobile-web-app-title"]')).toBe(SITE_TITLE)
+    expect(content('meta[name="apple-mobile-web-app-title"]')).toBe(SITE_NAME)
     expect(content('meta[property="og:type"]')).toBe('website')
-    expect(content('meta[property="og:site_name"]')).toBe(SITE_TITLE)
+    expect(content('meta[property="og:site_name"]')).toBe(SITE_NAME)
   })
 
   it('adds the social image, locale and card type', () => {
@@ -52,10 +52,10 @@ describe.each(PRERENDER_ROUTES)('%s head', (route) => {
   const expected = baseline.pages[route]!
 
   it('declares French', () => {
-    expect($('html').attr('lang')).toBe('fr')
+    expect($('html').attr('lang')).toBe('fr-CA')
   })
 
-  it('keeps the title, with the double space collapsed', () => {
+  it('keeps the title', () => {
     expect($('title')).toHaveLength(1)
     expect($('title').text()).toBe(normalize(expected.title))
   })

@@ -12,7 +12,7 @@ describe('generated site', () => {
 
 const staticFiles: Record<string, string> = JSON.parse(readFileSync(new URL('./fixtures/static-files.json', import.meta.url), 'utf8'))
 
-describe('static files from the old site', () => {
+describe('pinned static files', () => {
   it.each(Object.entries(staticFiles))('%s is deployed byte for byte', (file, sha256) => {
     expect(createHash('sha256').update(readFileSync(outputPath(file))).digest('hex')).toBe(sha256)
   })
@@ -22,12 +22,12 @@ describe('404.html', () => {
   const $ = () => cheerio.load(readFileSync(outputPath('404.html'), 'utf8'))
 
   it('is a prerendered French page that search engines skip', () => {
-    expect($()('html').attr('lang')).toBe('fr')
+    expect($()('html').attr('lang')).toBe('fr-CA')
     expect($()('h1').text().trim()).toBe('Page introuvable')
     expect($()('meta[name="robots"]').attr('content')).toMatch(/noindex/)
     expect($()('link[rel="canonical"]')).toHaveLength(0)
     expect($()('main a[href="/"]').text().trim()).toBe('Retour à l’accueil')
-    expect($()('header nav a')).toHaveLength(4)
+    expect($()('header nav a')).toHaveLength(6)
   })
 
   it('leaves no page behind for the internal route it is rendered from', () => {

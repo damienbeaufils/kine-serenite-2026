@@ -5,7 +5,7 @@ import { baseline } from './helpers/baseline'
 import { loadRoute, outputPath, routeFile } from './helpers/output'
 
 describe('route list', () => {
-  it('prerenders exactly the pages of the live site', () => {
+  it('prerenders exactly the pages of the SEO baseline', () => {
     expect([...PRERENDER_ROUTES].sort()).toEqual(Object.keys(baseline.pages).sort())
   })
 })
@@ -27,6 +27,15 @@ describe.each(PRERENDER_ROUTES)('%s links and images', (route) => {
     }
   })
 
+  it('points every fragment at an id of its target page', () => {
+    const hrefs = $('a[href*="#"]').map((_, el) => $(el).attr('href')!).get().filter(href => href.startsWith('/') || href.startsWith('#'))
+    for (const href of hrefs) {
+      const [path, fragment] = href.split('#') as [string, string]
+      const target = path ? loadRoute(path) : $
+      expect(target(`[id="${fragment}"]`), href).toHaveLength(1)
+    }
+  })
+
   it('points every image at a generated file', () => {
     const sources = [
       ...$('img[src^="/"]').map((_, el) => $(el).attr('src')!).get(),
@@ -35,22 +44,5 @@ describe.each(PRERENDER_ROUTES)('%s links and images', (route) => {
     for (const src of sources) {
       expect(existsSync(outputPath(src.slice(1))), src).toBe(true)
     }
-  })
-})
-
-describe('home service tiles', () => {
-  const $ = loadRoute('/')
-
-  it('links five tiles and leaves the Thai massage tile unlinked', () => {
-    const linked = $('#techniques a').map((_, el) => $(el).attr('href')).get()
-    expect(linked).toEqual([
-      '/soins/massage-de-repit/',
-      '/soins/orthotherapie-kinesitherapie-soin-therapeutique/',
-      '/soins/drainage-lymphatique/',
-      '/soins/massage-femme-enceinte/',
-      '/soins/massage-deep-tissue/'
-    ])
-    expect($('#techniques h3').last().text().trim()).toBe('Massage thaïlandais sur table')
-    expect($('#techniques h3').last().closest('a')).toHaveLength(0)
   })
 })

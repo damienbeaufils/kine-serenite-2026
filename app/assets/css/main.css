@@ -2,46 +2,33 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --breakpoint-sm: 600px;
-  --breakpoint-md: 960px;
-  --breakpoint-lg: 1264px;
-  --breakpoint-xl: 1904px;
-  --breakpoint-2xl: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1100px;
+  --breakpoint-2xl: 1200px;
 
-  --font-sans: "Lora", serif;
-  --font-cursive: "Sofia", cursive;
+  --font-serif: "Literata", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
 
-  --color-kine-green: #45818e;
-  --color-kine-yellow: #fada93;
-  --color-kine-grey: #999999;
-  --color-kine-light-grey: #eeeeee;
-  --color-vuetify-red: #f44336;
-  --color-vuetify-link: #1976d2;
-
-  /* Nuxt UI primary: the 500 shade is what `color="primary"` renders in light mode. */
-  --color-brand-50: #f6f9f9;
-  --color-brand-100: #ecf2f4;
-  --color-brand-200: #d0e0e3;
-  --color-brand-300: #b5cdd2;
-  --color-brand-400: #7da7b0;
-  --color-brand-500: #45818e;
-  --color-brand-600: #3b6e79;
-  --color-brand-700: #305a63;
-  --color-brand-800: #26474e;
-  --color-brand-900: #1c3439;
-  --color-brand-950: #112024;
-
-  --shadow-elevation-2: 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
-  --shadow-elevation-8: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
-  --shadow-elevation-12: 0 7px 8px -4px rgba(0, 0, 0, 0.2), 0 12px 17px 2px rgba(0, 0, 0, 0.14), 0 5px 22px 4px rgba(0, 0, 0, 0.12);
-
-  --ease-vuetify: cubic-bezier(0.4, 0, 0.2, 1);
+  --color-fond: #fbf3ec;
+  --color-action: #a8553b;
+  --color-action-hover: #8f4630;
+  --color-rose-fonce: #8e4f5e;
+  --color-rose: #ebcdd0;
+  --color-rose-pale: #faf1f0;
+  --color-peche: #f3d5c3;
+  --color-titre: #004858;
+  --color-texte: #20393f;
+  --color-texte-2: #4f4540;
+  --color-texte-peche: #4f3a30;
+  --color-bordure-champ: #8a7670;
 }
 
 @layer base {
   :root {
-    --ui-bg: #ffffff;
-    --ui-text: rgba(0, 0, 0, 0.87);
+    --ui-bg: var(--color-fond);
+    --ui-text: var(--color-texte);
   }
 
   html {
@@ -51,100 +38,127 @@
 
   body {
     font-family: var(--font-sans);
-    line-height: 1.5;
-    color: rgba(0, 0, 0, 0.87);
-    background: #ffffff;
+    line-height: 1.65;
+    color: var(--color-texte);
+    background: var(--color-fond);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Tailwind's preflight flattens headings and lists; Vuetify 2 keeps the browser's heading sizes and list markers, with zero margins. */
-  h1 { font-size: 2em; font-weight: 700; }
-  h2 { font-size: 1.5em; font-weight: 700; }
-  h3 { font-size: 1.17em; font-weight: 700; }
-  p { margin-bottom: 16px; }
-  ul, ol { padding-left: 24px; }
-  ul { list-style: disc; }
-  ol { list-style: decimal; }
-  ul ul { list-style: circle; }
-  a { color: var(--color-vuetify-link); text-decoration: underline; }
+  a { text-underline-offset: 3px; }
+
+  /* The text colour is forced so white button text stays readable on the rose. */
+  ::selection {
+    background-color: var(--color-rose);
+    color: var(--color-texte);
+  }
+
+  /* Ties Nuxt UI's `a:focus-visible { outline-offset: 0 }` in specificity and wins by coming later in the same layer. */
+  :focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--color-titre);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
 }
 
-/* In the components layer so spacing utilities such as `mt-1`, `py-2` and `p-5` override these classes, as Vuetify's !important spacing helpers did. */
 @layer components {
-  .v-container {
-    width: 100%;
-    padding: 12px;
-    margin-inline: auto;
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 28px;
+    border-radius: 999px;
+    background: var(--color-action);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+    text-decoration: none;
   }
 
-  @media (width >= 960px) {
-    .v-container { max-width: 900px; }
-  }
+  .btn-primary:hover,
+  .btn-primary:active { background: var(--color-action-hover); }
 
-  @media (width >= 1264px) {
-    .v-container { max-width: 1185px; }
-  }
-
-  @media (width >= 1904px) {
-    .v-container { max-width: 1785px; }
-  }
-
-  .v-row {
-    display: flex;
-    flex-wrap: wrap;
-    flex: 1 1 auto;
-    margin: -12px;
-  }
-
-  .v-col {
-    width: 100%;
-    padding: 12px;
-  }
-
-  .card-title {
-    display: flex;
-    flex-wrap: wrap;
+  .btn-secondary {
+    display: inline-flex;
     align-items: center;
-    padding: 16px;
-    font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: 0.0125em;
-    line-height: 2rem;
-    word-break: normal;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 2px solid var(--color-action);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--color-action-hover);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
   }
 
-  .card-subtitle,
-  .card-text {
-    padding: 16px;
-    font-size: 1rem;
-    line-height: 1.375rem;
-    letter-spacing: 0.0071428571em;
+  .btn-secondary:hover { background: var(--color-rose-pale); }
+
+  .btn-arrow {
+    font-size: 20px;
+    line-height: 1;
   }
 
-  .card-text { width: 100%; }
+  @media (width < 40rem) {
+    .btn-primary { display: block; width: 100%; }
 
-  .card-actions {
+    .btn-secondary {
+      display: flex;
+      width: 100%;
+      padding: 12px 20px;
+    }
+  }
+
+  .card {
     display: flex;
-    align-items: center;
-    padding: 8px;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border: 1px solid var(--color-rose);
+    border-radius: 20px;
+    background: #ffffff;
   }
 
-  .card-title + .card-subtitle,
-  .card-title + .card-text,
-  .card-subtitle + .card-text { padding-top: 0; }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--color-rose-fonce);
+  }
 
-  .card-title + .card-subtitle { margin-top: -16px; }
+  @media (width < 40rem) {
+    .eyebrow { font-size: 12px; }
+  }
+
+  .pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--color-peche);
+    color: var(--color-texte-peche);
+    font-size: 14px;
+  }
+
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 0;
+    color: var(--color-action-hover);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+  }
 }
-
-@utility col-3 { flex: 0 0 25%; max-width: 25%; }
-@utility col-4 { flex: 0 0 33.3333333333%; max-width: 33.3333333333%; }
-@utility col-6 { flex: 0 0 50%; max-width: 50%; }
-@utility col-8 { flex: 0 0 66.6666666667%; max-width: 66.6666666667%; }
-@utility col-9 { flex: 0 0 75%; max-width: 75%; }
-@utility col-12 { flex: 0 0 100%; max-width: 100%; }
-
-@utility text-h4 { font-size: 2.125rem !important; line-height: 2.5rem !important; letter-spacing: 0.0073529412em !important; }
-@utility text-h5 { font-size: 1.5rem !important; line-height: 2rem !important; letter-spacing: normal !important; }
-@utility text-h6 { font-size: 1.25rem !important; line-height: 2rem !important; letter-spacing: 0.0125em !important; }
-@utility text-subtitle-1 { font-size: 1rem !important; line-height: 1.75rem !important; letter-spacing: 0.009375em !important; }
