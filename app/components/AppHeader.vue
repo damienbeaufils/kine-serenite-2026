@@ -24,7 +24,8 @@ function onClick(event: MouseEvent) {
 }
 
 function onFocusout(event: FocusEvent) {
-  if (!nav.value?.contains(event.relatedTarget as Node | null)) open.value = false
+  const next = event.relatedTarget as Node | null
+  if (next && !nav.value?.contains(next)) open.value = false
 }
 
 function onLinkClick(to: string) {

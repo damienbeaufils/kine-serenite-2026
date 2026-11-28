@@ -45,7 +45,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* `a:focus-visible` matches the specificity of Nuxt UI's `outline-offset: 0` rule on links. */
+  /* Ties Nuxt UI's `a:focus-visible { outline-offset: 0 }` in specificity and wins by coming later in the same layer. */
   :focus-visible,
   a:focus-visible {
     outline: 3px solid var(--color-titre);
