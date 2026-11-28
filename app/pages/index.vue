@@ -66,7 +66,7 @@ usePageSeo({
       >
         <li class="card gap-1.5 p-5 text-left sm:px-6 sm:py-[22px]">
           <span class="eyebrow text-xs">Je me déplace</span>
-          <h3 class="font-serif text-[22px] leading-tight font-medium text-titre">
+          <h3 class="font-serif text-[22px] leading-tight font-medium text-balance text-titre">
             À domicile, en CHSLD ou à l’hôpital
           </h3>
           <p class="mb-0 text-[15px] leading-[1.55] text-texte-2">
@@ -84,7 +84,7 @@ usePageSeo({
         </li>
         <li class="card gap-1.5 p-5 text-left sm:px-6 sm:py-[22px]">
           <span class="eyebrow text-xs">Vous venez à moi</span>
-          <h3 class="font-serif text-[22px] leading-tight font-medium text-titre">
+          <h3 class="font-serif text-[22px] leading-tight font-medium text-balance text-titre">
             Sur table, à Clermont ou à <span class="whitespace-nowrap">La Malbaie</span>
           </h3>
           <p class="mb-0 text-[15px] leading-[1.55] text-texte-2">
