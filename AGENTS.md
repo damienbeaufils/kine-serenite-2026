@@ -1,6 +1,6 @@
 # AGENTS.md
 
-kine-serenite.ca is a static Nuxt 4 site built with Tailwind 4 and Nuxt UI, prerendered and deployed to GitHub Pages. Its content is in French. Read `README.md` first: it lists the commands, the steps for adding a page and how deployment works.
+kine-serenite.ca is a static Nuxt 4 site built with Tailwind 4 and Nuxt UI, prerendered and deployed to GitHub Pages. The site content is in French. Everything else is in English: READMEs, this file, code comments and commit messages. Read `README.md` first: it lists the commands, the steps for adding a page and how deployment works.
 
 ## Setup and checks
 
