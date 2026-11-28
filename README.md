@@ -34,7 +34,7 @@ A removed page goes into `LEGACY_REDIRECTS` in the same file. `nuxt generate` wr
 
 `/demande-de-massage/` posts to a Google Apps Script web app and protects the form with Cloudflare Turnstile. Both are set in `shared/utils/site.ts`: `APPS_SCRIPT_URL` (the script's `/exec` URL) and `TURNSTILE_SITE_KEY`. In `pnpm dev` the page uses Cloudflare's always-pass test key instead of `TURNSTILE_SITE_KEY`.
 
-Both values are placeholders for now: the URL of a deleted test script, so every request fails, and Cloudflare's always-pass key. Replace them with the real Apps Script URL and Turnstile site key before merging to `main`; the steps are in `form-backend/README.md`. On `main`, a test in `test/content.test.ts` fails while either placeholder is still in place, so the deploy can't go out with them.
+On `main`, a test in `test/content.test.ts` fails if `APPS_SCRIPT_URL` points at the deleted test script or `TURNSTILE_SITE_KEY` is a Cloudflare test key, so a deploy can't go out with either.
 
 The script and the Turnstile widget are set up following [`form-backend/README.md`](form-backend/README.md). The Turnstile script loads on this page only.
 

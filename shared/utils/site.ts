@@ -8,8 +8,6 @@ export const HERO_ALT = 'Vous offrir un moment de répit où votre corps est acc
 
 export const AREA_SERVED = ['Baie-Saint-Paul', 'Les Éboulements', 'Saint-Irénée', 'Clermont', 'La Malbaie', 'Pointe-au-Pic', 'Cap-à-l’Aigle', 'Saint-Fidèle', 'Saint-Hilarion', 'Notre-Dame-des-Monts', 'Saint-Aimé-des-Lacs', 'Saint-Siméon', 'Sainte-Agnès']
 
-// Placeholder: the URL of the deleted CORS-spike script, so every request fails. Replace before merging (form-backend/README.md).
-export const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8uosD-VTkUKhE5G14vsrixnbEjG6YHOekrLxGI_KlS5FnSTd6quhAp7bZXy9hMsbthQ/exec'
+export const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyout4snv7KVdF_meRPzxOFZQ66XSRIoGHA95RUf7RPV4KMZ11IakH60shXCVqJzxlZ/exec'
 
-// Placeholder: Cloudflare's always-pass test key. Replace before merging (form-backend/README.md).
-export const TURNSTILE_SITE_KEY = '1x00000000000000000000AA'
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGXfiEr7wiycfxVc'
