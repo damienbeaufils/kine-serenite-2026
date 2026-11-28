@@ -1,0 +1,21 @@
+test/fixtures/seo-baseline.json
+  s_bf3dfc52f8f582::t_70942866df2e91 56
+app/pages/tarifs-et-lieux.vue
+  s_bf3dfc52f8f582::t_32633aa7f4875d 119,144,153,192,202,226-228,242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d5bd974e8452a3056a675cbfc08b97cc35e7ca4c",
+  "prompts": {},
+  "sessions": {
+    "s_bf3dfc52f8f582": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b34c7d64-931d-423b-a9be-07375d42341b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
