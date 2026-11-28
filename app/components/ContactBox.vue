@@ -11,7 +11,7 @@ defineProps<{
       <h2 class="font-serif text-[22px] leading-[1.2] font-medium text-titre">
         Me joindre
       </h2>
-      <p class="mb-0 max-w-[560px] text-[15px] leading-[1.55] text-texte-2">
+      <p class="mb-0 max-w-[560px] text-[15px] leading-[1.55] text-pretty text-texte-2">
         {{ phrase }}
       </p>
       <div class="flex w-full flex-col gap-3 leading-[normal] sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
