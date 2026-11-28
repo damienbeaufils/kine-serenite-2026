@@ -90,7 +90,7 @@ watch(() => route.fullPath, () => {
         <li>
           <NuxtLink
             to="/demande-de-massage/"
-            class="mt-2 flex min-h-11 items-center justify-center rounded-full bg-action px-5 font-semibold text-white no-underline hover:bg-action-hover xl:mt-0 xl:block xl:min-h-0 xl:py-3"
+            class="mt-2 flex min-h-11 items-center justify-center rounded-full bg-action px-5 font-semibold text-white no-underline hover:bg-action-hover xl:mt-0"
           >
             Demander un massage
           </NuxtLink>
