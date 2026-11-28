@@ -34,6 +34,7 @@ const FOCUS_TARGET: Partial<Record<keyof DemandeErrors, string>> = { pour: 'pour
 const classes = {
   field: 'flex min-w-0 flex-col gap-1.5',
   label: 'text-[15px] leading-[1.4] font-semibold',
+  subLabel: 'text-[15px] leading-[1.4] font-medium',
   help: 'm-0 text-sm leading-normal text-texte-2',
   control: 'min-h-12 w-full rounded-xl border border-bordure-champ bg-white px-3.5 py-3 text-texte aria-invalid:border-2 aria-invalid:border-action-hover',
   error: 'text-sm leading-[1.45] font-semibold text-action-hover empty:hidden',
@@ -254,6 +255,7 @@ async function submit() {
                 </legend>
                 <p
                   id="aide-joindre"
+                  class="mb-1.5"
                   :class="classes.help"
                 >
                   Indiquez au moins un des deux.
@@ -262,7 +264,7 @@ async function submit() {
                   <div :class="classes.field">
                     <label
                       for="courriel"
-                      :class="classes.label"
+                      :class="classes.subLabel"
                     >Courriel</label>
                     <input
                       id="courriel"
@@ -282,7 +284,7 @@ async function submit() {
                   <div :class="classes.field">
                     <label
                       for="telephone"
-                      :class="classes.label"
+                      :class="classes.subLabel"
                     >Téléphone</label>
                     <input
                       id="telephone"
