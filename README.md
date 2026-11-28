@@ -22,7 +22,7 @@ pnpm test        # tests against .output/public (run pnpm generate first)
 ## Adding a page
 
 1. Create the page under `app/pages/`.
-2. Call `usePageSeo({ title, description, path, schema })` with a trailing-slash `path`. `schema` is optional JSON-LD, rendered as a `application/ld+json` script. The page title comes from `title`; there is no `pageTitle`.
+2. Call `usePageSeo({ title, description, path, schema })` with a trailing-slash `path`. `schema` is optional JSON-LD, rendered as an `application/ld+json` script. The page title comes from `title`; there is no `pageTitle`.
 3. Add its route, with a trailing slash, to `PRERENDER_ROUTES` in `shared/utils/routes.ts`. Unlinked pages are prerendered only because they're listed there. The list also drives every per-page test (content, images, schema, head, links, sitemap).
 4. Add an entry for that route to `test/fixtures/seo-baseline.json`: its title, description, canonical URL, h1 and expected page text.
 5. Add its URL and priority (0.8 by default) to `EXPECTED` in `test/sitemap.test.ts`. For a page that stays out of the sitemap, add its path to `sitemap.exclude` in `nuxt.config.ts` instead.
@@ -33,6 +33,8 @@ A removed page goes into `LEGACY_REDIRECTS` in the same file. Each entry becomes
 ## Request form
 
 `/demande-de-massage/` posts to a Google Apps Script web app and protects the form with Cloudflare Turnstile. Both are set in `shared/utils/site.ts`: `APPS_SCRIPT_URL` (the script's `/exec` URL) and `TURNSTILE_SITE_KEY`. In `pnpm dev` the page uses Cloudflare's always-pass test key instead of `TURNSTILE_SITE_KEY`.
+
+Both values are placeholders for now (a test echo script and Cloudflare's always-pass key). Replace them with the real Apps Script URL and Turnstile site key before merging to `main`; the steps are in `form-backend/README.md`.
 
 The script and the Turnstile widget are set up following [`form-backend/README.md`](form-backend/README.md) (in French). The Turnstile script loads on this page only.
 
