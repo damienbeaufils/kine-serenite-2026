@@ -47,6 +47,12 @@
 
   a { text-underline-offset: 3px; }
 
+  /* The text colour is forced so white button text stays readable on the rose. */
+  ::selection {
+    background-color: var(--color-rose);
+    color: var(--color-texte);
+  }
+
   /* Ties Nuxt UI's `a:focus-visible { outline-offset: 0 }` in specificity and wins by coming later in the same layer. */
   :focus-visible,
   a:focus-visible {
