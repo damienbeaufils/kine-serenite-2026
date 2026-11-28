@@ -27,7 +27,7 @@ describe('404.html', () => {
     expect($()('meta[name="robots"]').attr('content')).toMatch(/noindex/)
     expect($()('link[rel="canonical"]')).toHaveLength(0)
     expect($()('main a[href="/"]').text().trim()).toBe('Retour à l’accueil')
-    expect($()('header nav a')).toHaveLength(4)
+    expect($()('header nav a')).toHaveLength(6)
   })
 
   it('leaves no page behind for the internal route it is rendered from', () => {

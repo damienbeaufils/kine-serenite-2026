@@ -1,5 +1,4 @@
 export const IMAGE_ALT = {
-  'logo': 'Kiné-Sérénité massothérapie, accueil',
   'drainage_lymphatique.jpg': 'Drainage lymphatique : mains massant délicatement la main et le poignet d’une personne allongée',
   'kinesitherapie_therapeutique.jpg': 'Soin thérapeutique : massothérapeute travaillant l’omoplate d’une personne allongée sur le ventre',
   'massage_anti-stress.jpg': 'Massage anti-stress : mains enveloppant le pied d’une personne allongée',
