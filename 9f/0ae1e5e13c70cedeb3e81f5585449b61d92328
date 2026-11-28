@@ -1,0 +1,44 @@
+test/fixtures/seo-baseline.json
+  s_bf3dfc52f8f582::t_5d0207f4f0915f 29
+test/schema.test.ts
+  s_bf3dfc52f8f582::t_ee6983e4423b93 55-62
+test/content.test.ts
+  s_bf3dfc52f8f582::t_7917c1c3e6ad34 1,4,6,95-118,120-138,140-142
+  s_bf3dfc52f8f582::t_ce20e6fb6c7bde 139
+  s_bf3dfc52f8f582::t_4792a75f10d28d 119
+  s_bf3dfc52f8f582::t_6dc941546db0ad 143
+shared/utils/site.ts
+  s_bf3dfc52f8f582::t_b749fa5a6abf7c 10,12-15
+  s_bf3dfc52f8f582::t_df12a95d7e6483 11
+app/pages/demande-de-massage.vue
+  s_bf3dfc52f8f582::t_bc5845e9483216 74
+  s_bf3dfc52f8f582::t_6121510956653b 75-79
+  s_bf3dfc52f8f582::t_5825efd2437805 453,457
+  s_bf3dfc52f8f582::t_ce20e6fb6c7bde 455
+  s_bf3dfc52f8f582::t_5e05723faa96ab 38
+  s_bf3dfc52f8f582::t_433446f8652130 5-13,15,17-30,32-37,39-62,64-73,80-87,89-121,125-327,329-452,454,456,458-471,473-559
+  s_bf3dfc52f8f582::t_155dff019d6087 31
+  s_bf3dfc52f8f582::t_3077bae720cb80 63
+  s_bf3dfc52f8f582::t_74a580823c4df8 328
+  s_bf3dfc52f8f582::t_af783297170158 88,472
+  s_bf3dfc52f8f582::t_f97c0a7e5dacd1 16
+test/assets.test.ts
+  s_bf3dfc52f8f582::t_4867aa36ae18b4 1,3,51-65
+  s_bf3dfc52f8f582::t_a10af365abf80e 66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9f0ae1e5e13c70cedeb3e81f5585449b61d92328",
+  "prompts": {},
+  "sessions": {
+    "s_bf3dfc52f8f582": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b34c7d64-931d-423b-a9be-07375d42341b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
