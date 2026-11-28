@@ -1,0 +1,27 @@
+app/pages/index.vue
+  s_bf3dfc52f8f582::t_ba06d2a3880a3a 21
+  s_bf3dfc52f8f582::t_f2c05b2e132f25 22-122
+test/fixtures/seo-baseline.json
+  s_bf3dfc52f8f582::t_58ff7b4102508a 9
+  s_bf3dfc52f8f582::t_525bf451e09bfd 11
+test/content.test.ts
+  s_bf3dfc52f8f582::t_f87e140276be06 19,21,23-27,30-32,35-40
+app/components/AudiencePills.vue
+  s_bf3dfc52f8f582::t_f2c05b2e132f25 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "44c321ace3658a21a21d5e8d4baa69af1c5bc960",
+  "prompts": {},
+  "sessions": {
+    "s_bf3dfc52f8f582": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b34c7d64-931d-423b-a9be-07375d42341b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
