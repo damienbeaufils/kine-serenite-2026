@@ -38,7 +38,7 @@ export function validateDemande(fields: Demande): DemandeErrors {
   if (!fields.lieu) errors.lieu = 'Choisissez le lieu du soin.'
   if (!fields.municipalite.trim()) errors.municipalite = 'Indiquez la municipalité.'
   // The textarea's maxlength prevents this in the page; the backend enforces the same limit.
-  if (fields.message.trim().length > MESSAGE_MAX) errors.message = 'Le message ne peut pas dépasser 1 000 caractères.'
+  if (fields.message.trim().length > MESSAGE_MAX) errors.message = '1 000 caractères maximum.'
   if (!fields.consentement) errors.consentement = 'Cochez cette case pour que je puisse répondre à votre demande.'
   return errors
 }

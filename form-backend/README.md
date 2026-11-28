@@ -41,7 +41,7 @@ Lancer `pnpm lint && pnpm typecheck && pnpm generate && pnpm test`, puis publier
 
 ## 5. Tester
 
-Les trois propriétés du script sont obligatoires : si l'une manque (par exemple `ALLOWED_HOSTNAMES`), toutes les demandes répondent `server`.
+Les trois propriétés du script sont obligatoires. Si l'une manque : `TURNSTILE_SECRET` donne `captcha` pour toute demande avec jeton, `ALLOWED_HOSTNAMES` donne `server` pour toute demande avec jeton, et `RECIPIENT` donne `server` pour les demandes valides.
 
 Pour les tests du tableau, mettre temporairement dans `TURNSTILE_SECRET` la clé de test `1x0000000000000000000000000000000AA` (le captcha réussit toujours) et dans `TURNSTILE_SITE_KEY` la clé de site de test `1x00000000000000000000AA`. Avec une clé de test, Cloudflare répond toujours `example.com` comme hostname (voir <https://developers.cloudflare.com/turnstile/troubleshooting/testing/>) : ajouter donc `example.com` à `ALLOWED_HOSTNAMES` pour les quatre premières lignes, puis le retirer pour la dernière. Le secret `2x0000000000000000000000000000000AA` fait toujours échouer le captcha.
 

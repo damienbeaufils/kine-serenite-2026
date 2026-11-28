@@ -40,7 +40,7 @@ describe('validateDemande', () => {
 
   it('limits the message to 1000 characters', () => {
     expect(errorsFor({ message: 'x'.repeat(1000) })).toEqual({})
-    expect(errorsFor({ message: 'x'.repeat(1001) })).toHaveProperty('message')
+    expect(errorsFor({ message: 'x'.repeat(1001) })).toEqual({ message: '1 000 caractères maximum.' })
   })
 
   it('requires a name that is not only spaces', () => {
