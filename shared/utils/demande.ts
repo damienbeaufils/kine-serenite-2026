@@ -1,4 +1,4 @@
-// form-backend/Code.gs repeats these rules by hand: change both together.
+// form-backend/Code.gs repeats these rules by hand (change both together) and also checks the pour and lieu values and caps field lengths.
 
 export interface Demande {
   pour: string
@@ -37,7 +37,7 @@ export function validateDemande(fields: Demande): DemandeErrors {
   }
   if (!fields.lieu) errors.lieu = 'Choisissez le lieu du soin.'
   if (!fields.municipalite.trim()) errors.municipalite = 'Indiquez la municipalité.'
-  // The textarea's maxlength prevents this in the page; the backend enforces the same limit.
+  // The textarea's maxlength prevents this in the page.
   if (fields.message.trim().length > MESSAGE_MAX) errors.message = '1 000 caractères maximum.'
   if (!fields.consentement) errors.consentement = 'Cochez cette case pour que je puisse répondre à votre demande.'
   return errors

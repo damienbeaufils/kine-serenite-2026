@@ -1,8 +1,13 @@
-// Web app for the request form. Setup: README.md. Validation rules repeat shared/utils/demande.ts: change both together.
+// Setup: README.md. Validation repeats shared/utils/demande.ts (change both together), plus the pour and lieu values and field lengths.
 
 var SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 var SUBJECT = 'Nouvelle demande de massage adapté';
 var MESSAGE_MAX = 1000;
+// Well above the names, towns, emails and phone numbers the form expects.
+var FIELD_MAX = 200;
+var POUR = ['moi', 'proche'];
+// The options of the « Lieu du soin » list in app/pages/demande-de-massage.vue.
+var LIEUX = ['À domicile', 'En CHSLD', 'À l’hôpital', 'Sur table, à Clermont', 'Autre'];
 var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function doPost(e) {
@@ -51,11 +56,15 @@ function text(value) {
 }
 
 function isValid(d) {
+  var nom = text(d.nom);
   var courriel = text(d.courriel);
   var telephone = text(d.telephone);
+  var municipalite = text(d.municipalite);
   var message = text(d.message);
-  if (courriel === null || telephone === null || message === null || message.length > MESSAGE_MAX) return false;
-  if (!text(d.nom) || !text(d.municipalite) || !d.pour || !d.lieu || d.consentement !== true) return false;
+  var fields = [nom, courriel, telephone, municipalite];
+  if (fields.indexOf(null) !== -1 || message === null || message.length > MESSAGE_MAX) return false;
+  if (fields.some(function (value) { return value.length > FIELD_MAX; })) return false;
+  if (!nom || !municipalite || POUR.indexOf(d.pour) === -1 || LIEUX.indexOf(d.lieu) === -1 || d.consentement !== true) return false;
   if (!courriel && !telephone) return false;
   if (courriel && !EMAIL_PATTERN.test(courriel)) return false;
   var digits = telephone.replace(/\D/g, '');
@@ -74,7 +83,14 @@ function send(d) {
     'Municipalité : ' + d.municipalite.trim(),
     'Message : ' + (d.message.trim() || '(aucun)')
   ];
+  var recipient = PropertiesService.getScriptProperties().getProperty('RECIPIENT');
   var options = {};
   if (courriel) options.replyTo = courriel;
-  MailApp.sendEmail(PropertiesService.getScriptProperties().getProperty('RECIPIENT'), SUBJECT, lines.join('\n'), options);
+  try {
+    MailApp.sendEmail(recipient, SUBJECT, lines.join('\n'), options);
+  } catch (err) {
+    // sendEmail can throw on a Reply-To that EMAIL_PATTERN accepts (a trailing comma, say); the address is still in the body.
+    if (!options.replyTo) throw err;
+    MailApp.sendEmail(recipient, SUBJECT, lines.join('\n'), {});
+  }
 }

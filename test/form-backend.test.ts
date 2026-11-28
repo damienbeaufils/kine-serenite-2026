@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { createContext, runInContext } from 'node:vm'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { loadRoute } from './helpers/output'
 
 const CODE = readFileSync(new URL('../form-backend/Code.gs', import.meta.url), 'utf8')
 
@@ -24,6 +25,7 @@ let fetches: { url: string, options: { payload: Record<string, string> } }[]
 let logged: unknown[][]
 let siteverify: () => unknown
 let mailError: Error | null
+let rejectReplyTo: boolean
 
 function post(body: unknown): { ok: boolean, error?: string } {
   const sandbox = {
@@ -41,6 +43,7 @@ function post(body: unknown): { ok: boolean, error?: string } {
     MailApp: {
       sendEmail: (to: string, subject: string, body: string, options: Sent['options']) => {
         if (mailError) throw mailError
+        if (rejectReplyTo && options.replyTo) throw new Error('Invalid argument: replyTo')
         sent.push({ to, subject, body, options })
       }
     },
@@ -63,6 +66,7 @@ beforeEach(() => {
   fetches = []
   logged = []
   mailError = null
+  rejectReplyTo = false
   siteverify = () => ({ success: true, hostname: 'kine-serenite.ca' })
 })
 
@@ -92,6 +96,20 @@ describe('form backend doPost', () => {
     expect(sent[0]!.body).toContain('Téléphone : 418 790-1294')
   })
 
+  it('accepts every value the page offers for pour and lieu', () => {
+    const $ = loadRoute('/demande-de-massage/')
+    const pour = $('input[name="pour"]').map((_, el) => $(el).attr('value')!).get()
+    const lieux = $('#lieu option[value!=""]').map((_, el) => $(el).attr('value')!).get()
+    expect(pour).toHaveLength(2)
+    expect(lieux).toHaveLength(5)
+    for (const value of pour) expect(post({ ...valid, pour: value }), value).toEqual({ ok: true })
+    for (const value of lieux) expect(post({ ...valid, lieu: value }), value).toEqual({ ok: true })
+  })
+
+  it('accepts fields of 200 characters', () => {
+    expect(post({ ...valid, nom: 'x'.repeat(200), municipalite: 'x'.repeat(200), courriel: `${'x'.repeat(188)}@exemple.com` })).toEqual({ ok: true })
+  })
+
   it('accepts the preview hostname', () => {
     siteverify = () => ({ success: true, hostname: 'kine-serenite-apercu.pages.dev' })
     expect(post(valid)).toEqual({ ok: true })
@@ -99,11 +117,17 @@ describe('form backend doPost', () => {
 
   it.each([
     ['pour', { pour: '' }],
+    ['pour value', { pour: 'voisin' }],
     ['nom', { nom: '  ' }],
     ['courriel and téléphone', { courriel: '', telephone: '' }],
     ['courriel format', { courriel: 'marie@exemple' }],
     ['téléphone format', { telephone: '123' }],
     ['lieu', { lieu: '' }],
+    ['lieu value', { lieu: 'Ailleurs' }],
+    ['nom too long', { nom: 'x'.repeat(201) }],
+    ['municipalité too long', { municipalite: 'x'.repeat(201) }],
+    ['courriel too long', { courriel: `${'x'.repeat(189)}@exemple.com` }],
+    ['téléphone too long', { telephone: `418-790-1294${' -'.repeat(100)}` }],
     ['municipalité', { municipalite: '' }],
     ['consentement', { consentement: false }],
     ['message too long', { message: 'x'.repeat(1001) }],
@@ -136,6 +160,14 @@ describe('form backend doPost', () => {
   it.each(['{not json', 'null', '[]'])('answers validation on a malformed body (%s)', (body) => {
     expect(post(body)).toEqual({ ok: false, error: 'validation' })
     expect(sent).toHaveLength(0)
+  })
+
+  it('sends without Reply-To when the address is refused there', () => {
+    rejectReplyTo = true
+    expect(post({ ...valid, courriel: 'marie@exemple.com,' })).toEqual({ ok: true })
+    expect(sent).toHaveLength(1)
+    expect(sent[0]!.options.replyTo).toBeUndefined()
+    expect(sent[0]!.body).toContain('Courriel : marie@exemple.com,')
   })
 
   it('answers server when sending fails', () => {
