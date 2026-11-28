@@ -1,0 +1,29 @@
+test/demande.test.ts
+  s_bf3dfc52f8f582::t_4543e9a5a3a41e 70,77
+app/pages/tarifs-et-lieux.vue
+  s_bf3dfc52f8f582::t_4543e9a5a3a41e 8,11-14,18-20,179
+test/fixtures/seo-baseline.json
+  s_bf3dfc52f8f582::t_206be8504e5e15 15,20,56
+app/pages/a-propos.vue
+  s_bf3dfc52f8f582::t_4543e9a5a3a41e 4,22,38
+shared/utils/demande.ts
+  s_bf3dfc52f8f582::t_4543e9a5a3a41e 35
+app/pages/demande-de-massage.vue
+  s_bf3dfc52f8f582::t_4543e9a5a3a41e 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a627a2464d63b10e2ac37c3d3d4071e5bb03ac51",
+  "prompts": {},
+  "sessions": {
+    "s_bf3dfc52f8f582": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b34c7d64-931d-423b-a9be-07375d42341b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
