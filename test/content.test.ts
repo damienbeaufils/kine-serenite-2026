@@ -60,3 +60,21 @@ describe('massage de répit page', () => {
     expect(hrefs).toEqual(expect.arrayContaining(['/tarifs-et-lieux/', '/a-propos/#formations', '/politiques-annulation-confidentialite/#annulation']))
   })
 })
+
+describe('rates and places page', () => {
+  const $ = loadRoute('/tarifs-et-lieux/')
+
+  it('lists every rate with a non-breaking space before the dollar sign', () => {
+    const prices = $('main .card').map((_, el) => $(el).text().match(/\d+\u00A0\$/g) ?? []).get().flat()
+    expect(prices).toEqual(['40\u00A0$', '55\u00A0$', '80\u00A0$', '110\u00A0$', '10\u00A0$', '20\u00A0$', '30\u00A0$', '50\u00A0$', '75\u00A0$', '90\u00A0$'])
+  })
+
+  it('has the table massage anchor and its two places', () => {
+    expect($('main #massage-sur-table')).toHaveLength(1)
+    expect($('main #massage-sur-table dl')).toHaveLength(2)
+  })
+
+  it('links the RMPQ logo to the member directory', () => {
+    expect($('main a:has(img)').attr('href')).toBe('https://rmpq.ca/repertoire-des-membres/clermont/virginie-dang-778809/')
+  })
+})
