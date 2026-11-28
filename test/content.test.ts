@@ -40,3 +40,23 @@ describe('home page', () => {
     expect($('main a[href="https://www.gorendezvous.com/virginiedang"]').text()).toContain('Lire les avis de mes clients sur Gorendezvous')
   })
 })
+
+describe('massage de répit page', () => {
+  const $ = loadRoute('/soins/massage-de-repit/')
+
+  it('has seven closed questions', () => {
+    expect($('main details')).toHaveLength(7)
+    expect($('main details[open]')).toHaveLength(0)
+  })
+
+  it('lists the audiences, the places and the steps', () => {
+    expect($('main #pour-qui ~ ul > li')).toHaveLength(7)
+    expect($('main #ou ~ ul > li')).toHaveLength(4)
+    expect($('main #deroulement ~ ol > li')).toHaveLength(3)
+  })
+
+  it('links the rates page, the training and the cancellation policy', () => {
+    const hrefs = $('main a').map((_, el) => $(el).attr('href')).get()
+    expect(hrefs).toEqual(expect.arrayContaining(['/tarifs-et-lieux/', '/a-propos/#formations', '/politiques-annulation-confidentialite/#annulation']))
+  })
+})
