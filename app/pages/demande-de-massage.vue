@@ -67,7 +67,9 @@ function renderWidget() {
   widgetId = api.render(widgetContainer.value, {
     sitekey: import.meta.dev ? '1x00000000000000000000AA' : TURNSTILE_SITE_KEY,
     language: 'fr',
-    theme: 'light'
+    theme: 'light',
+    // The container is w-full, so this is the room in the card; the normal widget needs 300px.
+    size: widgetContainer.value.clientWidth < 300 ? 'compact' : 'normal'
   })
 }
 
@@ -103,7 +105,9 @@ async function submit() {
       method: 'POST',
       // A CORS-safelisted content type: the browser skips the preflight, which Apps Script can't answer.
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ ...fields, turnstile: (widgetId !== undefined && turnstile()?.getResponse(widgetId)) || '' })
+      body: JSON.stringify({ ...fields, turnstile: (widgetId !== undefined && turnstile()?.getResponse(widgetId)) || '' }),
+      // Apps Script answered in about a second during the spike; 20 s leaves room for a slow cold start.
+      signal: AbortSignal.timeout(20000)
     })
       .then(response => response.json())
       .then(result => result?.ok === true)
@@ -173,7 +177,6 @@ async function submit() {
               <fieldset
                 class="group mb-5"
                 :class="classes.field"
-                aria-describedby="err-pour"
                 :aria-invalid="!!errors.pour"
               >
                 <legend
@@ -195,6 +198,8 @@ async function submit() {
                       type="radio"
                       name="pour"
                       :value="choice.value"
+                      aria-describedby="err-pour"
+                      :aria-invalid="!!errors.pour"
                       class="m-0 size-5 accent-action"
                     >
                     {{ choice.label }}
@@ -454,7 +459,7 @@ async function submit() {
                 <div
                   id="turnstile-widget"
                   ref="widget"
-                  class="min-h-[65px] leading-[0]"
+                  class="min-h-[65px] w-full leading-[0]"
                 />
                 <p
                   v-if="sendFailed"
@@ -468,7 +473,7 @@ async function submit() {
                 </p>
                 <button
                   type="submit"
-                  class="btn-primary cursor-pointer"
+                  class="btn-primary cursor-pointer aria-disabled:cursor-wait aria-disabled:opacity-80"
                   :aria-disabled="sending"
                   :aria-busy="sending"
                 >

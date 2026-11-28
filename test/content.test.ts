@@ -116,6 +116,15 @@ describe('request page form', () => {
     expect(fieldsets.eq(1).find('#courriel, #telephone')).toHaveLength(2)
   })
 
+  it('ties the radio error to each radio button', () => {
+    const radios = form.find('input[name="pour"]')
+    expect(radios).toHaveLength(2)
+    radios.each((_, el) => {
+      expect($(el).attr('aria-describedby')).toBe('err-pour')
+      expect($(el).attr('aria-invalid')).toBe('false')
+    })
+  })
+
   it('offers the five places after an empty first choice', () => {
     expect(form.find('#lieu option').map((_, el) => [[$(el).attr('value'), normalize($(el).text())]]).get()).toEqual([
       ['', 'Choisir'],
