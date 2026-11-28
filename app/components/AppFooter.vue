@@ -32,7 +32,7 @@ const pages = [
         >
           <a
             :href="contact.href"
-            class="inline-flex min-h-11 items-center text-texte underline underline-offset-3 wrap-anywhere hover:text-titre sm:min-h-8"
+            class="inline-flex min-h-11 items-center text-texte underline wrap-anywhere hover:text-titre sm:min-h-8"
           >{{ contact.label }}</a>
         </li>
       </ul>
@@ -48,7 +48,7 @@ const pages = [
           >
             <NuxtLink
               :to="page.to"
-              class="inline-flex min-h-11 items-center text-texte underline underline-offset-3 wrap-anywhere hover:text-titre sm:min-h-8"
+              class="inline-flex min-h-11 items-center text-texte underline wrap-anywhere hover:text-titre sm:min-h-8"
             >
               {{ page.label }}
             </NuxtLink>

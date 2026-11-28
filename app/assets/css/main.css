@@ -45,6 +45,8 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  a { text-underline-offset: 3px; }
+
   /* Ties Nuxt UI's `a:focus-visible { outline-offset: 0 }` in specificity and wins by coming later in the same layer. */
   :focus-visible,
   a:focus-visible {
