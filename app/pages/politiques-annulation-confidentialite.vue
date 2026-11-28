@@ -1,8 +1,17 @@
 <script setup lang="ts">
 usePageSeo({
-  title: pageTitle('Politiques d’annulation et de confidentialité'),
-  description: 'Description détaillée des politiques d\'annulation et de confidentialité.',
-  path: '/politiques-annulation-confidentialite/'
+  title: 'Politiques d’annulation et de confidentialité | Kiné-Sérénité, Charlevoix',
+  description: 'Politique d’annulation adaptée au massage de répit et politique de confidentialité (Loi 25) de Kiné-Sérénité, Virginie Dang, massothérapeute dans Charlevoix.',
+  path: '/politiques-annulation-confidentialite/',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Politiques d’annulation et de confidentialité',
+    'url': `${SITE_URL}/politiques-annulation-confidentialite/`,
+    'inLanguage': 'fr-CA',
+    'dateModified': '2026-11-25',
+    'publisher': { '@type': 'HealthAndBeautyBusiness', 'name': SITE_NAME, 'url': `${SITE_URL}/` }
+  }
 })
 </script>
 

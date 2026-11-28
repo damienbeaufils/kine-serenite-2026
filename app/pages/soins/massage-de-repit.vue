@@ -1,8 +1,27 @@
 <script setup lang="ts">
 usePageSeo({
-  title: pageTitle('Massage de répit'),
-  description: 'Qu’est-ce que le massage de répit ? Pour qui ? Prise de rendez-vous pour un massage de répit (pour personnes en perte d’autonomie). Uniquement à domicile / en CHSLD / à l’hôpital.',
-  path: '/soins/massage-de-repit/'
+  title: 'Massage de répit à domicile, en CHSLD, à l’hôpital ou sur table | Charlevoix',
+  description: 'Massage de répit à domicile, en CHSLD, à l’hôpital ou sur table, pour aînés, handicap, maladies neurodégénératives, cancer et fin de vie. Charlevoix.',
+  path: '/soins/massage-de-repit/',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    'name': 'Massage de répit',
+    'serviceType': 'Massothérapie adaptée',
+    'url': `${SITE_URL}/soins/massage-de-repit/`,
+    'description': 'Massage de répit pour les personnes à besoins particuliers et leurs proches aidants : sans table à domicile, en CHSLD ou à l’hôpital, ou sur table à Clermont et à La Malbaie.',
+    'provider': { '@type': 'HealthAndBeautyBusiness', 'name': SITE_NAME, 'url': `${SITE_URL}/`, 'telephone': '+1-418-790-1294' },
+    'areaServed': AREA_SERVED,
+    'offers': [
+      { '@type': 'Offer', 'name': 'À domicile, 15 à 20 minutes', 'price': '40', 'priceCurrency': 'CAD' },
+      { '@type': 'Offer', 'name': 'À domicile, 30 minutes', 'price': '55', 'priceCurrency': 'CAD' },
+      { '@type': 'Offer', 'name': 'À domicile, 45 minutes', 'price': '80', 'priceCurrency': 'CAD' },
+      { '@type': 'Offer', 'name': 'À domicile, 60 minutes', 'price': '110', 'priceCurrency': 'CAD' },
+      { '@type': 'Offer', 'name': 'Sur table, 30 minutes', 'price': '50', 'priceCurrency': 'CAD' },
+      { '@type': 'Offer', 'name': 'Sur table, 45 minutes', 'price': '75', 'priceCurrency': 'CAD' },
+      { '@type': 'Offer', 'name': 'Sur table, 60 minutes', 'price': '90', 'priceCurrency': 'CAD' }
+    ]
+  }
 })
 </script>
 

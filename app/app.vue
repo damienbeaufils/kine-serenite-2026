@@ -2,13 +2,13 @@
 useHead({
   meta: [
     { name: 'mobile-web-app-capable', content: 'yes' },
-    { name: 'apple-mobile-web-app-title', content: SITE_TITLE }
+    { name: 'apple-mobile-web-app-title', content: SITE_NAME }
   ]
 })
 
 useSeoMeta({
   ogType: 'website',
-  ogSiteName: SITE_TITLE,
+  ogSiteName: SITE_NAME,
   ogLocale: 'fr_CA',
   ogImage: {
     url: `${SITE_URL}/img/virginie_dang_massage_2026.png`,

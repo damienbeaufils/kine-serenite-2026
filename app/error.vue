@@ -7,7 +7,7 @@ const props = defineProps<{
 
 const heading = computed(() => props.error.status === 404 ? 'Page introuvable' : 'Une erreur est survenue')
 
-useSeoMeta({ title: () => pageTitle(heading.value) })
+useSeoMeta({ title: () => `${heading.value} | ${SITE_NAME}` })
 // @nuxtjs/robots skips Nuxt's /__nuxt_error render, so useRobotsRule has no context here.
 useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
 // 404.html is served at every unknown URL: drop the rendered path so hydration keeps the
