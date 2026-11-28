@@ -10,7 +10,7 @@
     {
       "description": "@types/node follows the Node major pinned in .nvmrc",
       "matchPackageNames": ["@types/node"],
-      "allowedVersions": "<25"
+      "allowedVersions": "<27"
     }
   ]
 }
