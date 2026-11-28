@@ -6,13 +6,13 @@ usePageSeo({
   schema: {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    'url': 'https://kine-serenite.ca/a-propos/',
+    'url': `${SITE_URL}/a-propos/`,
     'inLanguage': 'fr-CA',
     'mainEntity': {
       '@type': 'Person',
       'name': 'Virginie Dang',
       'jobTitle': 'Massothérapeute',
-      'worksFor': { '@type': 'HealthAndBeautyBusiness', 'name': 'Kiné-Sérénité', 'url': 'https://kine-serenite.ca/' },
+      'worksFor': { '@type': 'HealthAndBeautyBusiness', 'name': SITE_NAME, 'url': `${SITE_URL}/` },
       'memberOf': { '@type': 'Organization', 'name': 'Réseau des massothérapeutes professionnels du Québec' },
       'areaServed': 'Charlevoix, Québec'
     }
