@@ -150,7 +150,6 @@ describe('request page form', () => {
     expect(allOutputFiles().filter(file => file.endsWith('.js')).some(file => readFileSync(file, 'utf8').includes(APPS_SCRIPT_URL))).toBe(true)
   })
 
-  // CI deploys a push to main only when the tests pass.
   it.runIf(process.env.GITHUB_REF === 'refs/heads/main')('replaces the placeholder endpoint and site key before deploying', () => {
     expect(APPS_SCRIPT_URL, 'the CORS-spike echo script').not.toContain('AKfycbz8uosD-VTkUKhE5G14vsrixnbEjG6YHOekrLxGI_KlS5FnSTd6quhAp7bZXy9hMsbthQ')
     expect(TURNSTILE_SITE_KEY, 'a Cloudflare test key').not.toMatch(/^\dx0000/)

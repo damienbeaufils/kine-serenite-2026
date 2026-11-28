@@ -1,4 +1,4 @@
-// Setup: README.md. Validation repeats shared/utils/demande.ts (change both together), plus the pour and lieu values and field lengths.
+// Setup: README.md. Validation repeats shared/utils/demande.ts, and also checks the pour and lieu values and field lengths.
 
 var SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 var SUBJECT = 'Nouvelle demande de massage adapté';

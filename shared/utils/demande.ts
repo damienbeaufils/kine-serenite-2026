@@ -1,4 +1,4 @@
-// form-backend/Code.gs repeats these rules by hand (change both together) and also checks the pour and lieu values and caps field lengths.
+// form-backend/Code.gs repeats these rules by hand: change both together.
 
 export interface Demande {
   pour: string

@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
 })
 
 async function submit() {
-  // The button is aria-disabled while sending: a native `disabled` would drop keyboard focus to the page.
+  // The button is aria-disabled while sending (a native `disabled` would lose keyboard focus), so submit has to guard itself.
   if (sending.value) return
   sendFailed.value = false
   errors.value = validateDemande(fields)
@@ -106,7 +106,7 @@ async function submit() {
       // A CORS-safelisted content type: the browser skips the preflight, which Apps Script can't answer.
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ ...fields, turnstile: (widgetId !== undefined && turnstile()?.getResponse(widgetId)) || '' }),
-      // Apps Script answered in about a second during the spike; 20 s leaves room for a slow cold start.
+      // Generous so a slow Apps Script cold start doesn't count as a failure.
       signal: AbortSignal.timeout(20000)
     })
       .then(response => response.json())
