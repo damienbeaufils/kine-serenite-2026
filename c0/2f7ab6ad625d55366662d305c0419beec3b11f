@@ -1,0 +1,32 @@
+test/schema.test.ts
+  s_bf3dfc52f8f582::t_275731691f665e 41-54
+test/content.test.ts
+  s_bf3dfc52f8f582::t_71943755cf6b49 44-55
+app/pages/a-propos.vue
+  s_bf3dfc52f8f582::t_98cc0a5e48377e 159
+  s_bf3dfc52f8f582::t_b2862db224ea5d 22,128
+  s_bf3dfc52f8f582::t_335b8eb1d1927f 238
+  s_bf3dfc52f8f582::t_275731691f665e 5-19,21,23-65,69-127,129-158,160-237
+app/utils/image-alt.ts
+  s_bf3dfc52f8f582::t_275731691f665e 3
+test/fixtures/seo-baseline.json
+  s_bf3dfc52f8f582::t_b2862db224ea5d 20
+app/components/DecorCircles.vue
+  s_bf3dfc52f8f582::t_275731691f665e 2,5,7-10,25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c02f7ab6ad625d55366662d305c0419beec3b11f",
+  "prompts": {},
+  "sessions": {
+    "s_bf3dfc52f8f582": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b34c7d64-931d-423b-a9be-07375d42341b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damien Beaufils <damien.beaufils@gmail.com>"
+    }
+  }
+}
