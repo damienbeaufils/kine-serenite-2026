@@ -28,3 +28,5 @@ kine-serenite.ca is a static Nuxt 4 site built with Nuxt UI, prerendered and dep
 ## Migration docs
 
 `docs/superpowers/` keeps the spec and plan from the 2026 migration off Nuxt 2 and Vuetify as a record. The old repository they compare against no longer exists, so don't follow their verification steps.
+
+@AGENTS.local.md
