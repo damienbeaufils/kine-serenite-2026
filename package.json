@@ -16,7 +16,7 @@
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/robots": "^7.1.0",
     "@nuxtjs/sitemap": "^9.2.0",
-    "nuxt": "^4.7.0",
+    "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
